@@ -2,509 +2,122 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101020" />
   <script>window.addEventListener('beforeinstallprompt', (e) => e.preventDefault());</script>
-  <title>しゅんぺ | 寄り道クリエイティブ × 人生1ミリ研究所 × チームグンマサイタマゲーム</title>
-  <meta name="description" content="人生の寄り道を、仕事にしている人。著書・アプリ・ゲーム・AI作品を「寄り道クリエイティブ」から発行。" />
+  <script>try{if(JSON.parse(localStorage.getItem('yr_view'))==='list'&&!location.hash&&!/[?&]town/.test(location.search))location.replace('list.html');}catch(e){}</script>
+  <title>クリエイターしゅんぺ｜寄り道クリエイティブ</title>
+  <meta name="description" content="人生の寄り道を、仕事にしている人。ゲーム・アプリ・本・AI作品を「寄り道クリエイティブ」から発行。町を歩いて、作品に寄り道してください。" />
 
   <!-- OGP -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="しゅんぺ" />
+  <meta property="og:site_name" content="クリエイターしゅんぺ" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="しゅんぺ | 寄り道クリエイティブ × 人生1ミリ研究所 × チームグンマサイタマゲーム" />
-  <meta property="og:description" content="人生の寄り道を、仕事にしている人。著書・アプリ・ゲーム・AI作品を「寄り道クリエイティブ」から発行。" />
+  <meta property="og:title" content="クリエイターしゅんぺ｜寄り道クリエイティブ" />
+  <meta property="og:description" content="人生の寄り道を、仕事にしている人。ゲーム・アプリ・本・AI作品を「寄り道クリエイティブ」から発行。" />
   <meta property="og:url" content="https://shunpedesu.github.io/" />
   <meta property="og:image" content="https://shunpedesu.github.io/ogp.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@shunpedesu" />
-  <meta name="twitter:title" content="しゅんぺ | 寄り道クリエイティブ × 人生1ミリ研究所 × チームグンマサイタマゲーム" />
-  <meta name="twitter:description" content="人生の寄り道を、仕事にしている人。著書・アプリ・ゲーム・AI作品を「寄り道クリエイティブ」から発行。" />
+  <meta name="twitter:title" content="クリエイターしゅんぺ｜寄り道クリエイティブ" />
+  <meta name="twitter:description" content="人生の寄り道を、仕事にしている人。ゲーム・アプリ・本・AI作品を「寄り道クリエイティブ」から発行。" />
   <meta name="twitter:image" content="https://shunpedesu.github.io/ogp.png" />
   <link rel="canonical" href="https://shunpedesu.github.io/" />
   <meta name="google-site-verification" content="9TAWqFAkOAfutioEZHeqIKtwXKufARCQGEpcP7huHgw" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚶</text></svg>" />
+  <link rel="stylesheet" href="yorimichi.css" />
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="site-header">
-    <a class="site-header__name" href="#top">しゅんぺ</a>
-    <nav class="site-header__links" aria-label="ソーシャルリンク">
-      <a href="en/" lang="en" aria-label="View this site in English">English</a>
-      <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
-      <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="works/">制作目録</a>
-    </nav>
-  </header>
+  <h1 class="sr-only">クリエイターしゅんぺ｜寄り道クリエイティブ — 人生の寄り道を、仕事にしている人</h1>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero" aria-label="紹介">
-      <img class="hero__illust reveal" src="img/shunpe.png" alt="しゅんぺ イラスト" />
-      <h1 class="hero__name reveal" style="--delay:.06s">しゅんぺ</h1>
-      <p class="hero__catch reveal" style="--delay:.12s">人生の寄り道を、仕事にしている人</p>
-      <p class="hero__publisher reveal" style="--delay:.15s">発行元 <strong>寄り道クリエイティブ</strong>（Yorimichi Creative）</p>
-      <nav class="hero__nav reveal" style="--delay:.18s" aria-label="セクションへ移動">
-        <a class="hero__nav-btn" href="#sec-creator">クリエイターしゅんぺ</a>
-        <a class="hero__nav-btn" href="#sec-gunma">チームグンマサイタマゲーム</a>
-        <a class="hero__nav-btn" href="#sec-1mm">人生1ミリ研究所</a>
-        <a class="hero__nav-btn" href="#sec-media">メディア掲載・実績</a>
-        <a class="hero__nav-btn" href="#sec-publisher">発行元について</a>
-        <a class="hero__nav-btn" href="works/">制作目録・ご相談</a>
+  <!-- TITLE SCREEN -->
+  <div id="title" class="title" role="dialog" aria-label="タイトル画面">
+    <div class="title__stars" aria-hidden="true"></div>
+    <div class="title__inner">
+      <p class="title__pre">クリエイターしゅんぺの</p>
+      <p class="title__logo" aria-label="よりみちタウン">
+        <span>よ</span><span>り</span><span>み</span><span>ち</span><span class="title__logo-b">タ</span><span class="title__logo-b">ウ</span><span class="title__logo-b">ン</span>
+      </p>
+      <div class="title__hero" id="title-hero" aria-hidden="true"></div>
+      <button class="title__start" id="btn-start" type="button">▶ はじめる</button>
+      <p class="title__hint">PRESS START</p>
+      <a class="title__skip" href="list.html">📜 スクロールするリスト版で見る</a>
+      <p class="title__copy">© 2026 寄り道クリエイティブ</p>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app" aria-hidden="true">
+    <header class="topbar">
+      <button class="topbar__logo" id="btn-home" type="button">しゅんぺ<small>｜寄り道クリエイティブ</small></button>
+      <nav class="topbar__links" aria-label="リンク">
+        <a class="topbar__switch" href="list.html" title="スクロールするリスト版に切り替え">📜<span>リスト版</span></a>
+        <a href="en/" lang="en">EN</a>
+        <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
+        <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="works/">制作目録</a>
+        <button id="btn-sound" type="button" aria-pressed="false" title="効果音">♪OFF</button>
       </nav>
-    </section>
+    </header>
 
-    <hr class="sep" />
+    <div class="status" aria-label="ステータス">
+      <span class="status__name">しゅんぺ</span>
+      <span class="status__job">よりみちクリエイター</span>
+      <span>さくひん <b data-count="works">0</b></span>
+      <span>ちょしょ <b data-count="books">0</b></span>
+      <span>けいさい <b data-count="media">0</b></span>
+      <span class="status__zukan">ずかん <b id="zukan">0</b>/<b id="zukan-total">0</b></span>
+    </div>
 
-    <!-- セクション① クリエイターしゅんぺ -->
-    <section id="sec-creator" class="project" aria-label="クリエイターしゅんぺ">
-      <header class="project__head reveal">
-        <p class="project__index">01</p>
-        <h2 class="project__title">クリエイターしゅんぺ</h2>
-        <p class="project__lead">AIを道具に、表現をつくる。</p>
+    <main class="stage" id="stage">
+      <div class="town" id="town" aria-label="よりみちタウン"></div>
+    </main>
+
+    <footer class="hud">
+      <div class="msg win" id="msg" aria-live="polite">
+        <p class="msg__text" id="msg-text"></p>
+        <div class="msg__choices" id="msg-choices"></div>
+        <span class="msg__caret" aria-hidden="true">▼</span>
+      </div>
+      <nav class="cmd win" id="cmd" aria-label="コマンド">
+        <button type="button" data-go="game">あそぶ</button>
+        <button type="button" data-go="lab">つかう</button>
+        <button type="button" data-go="book">よむ</button>
+        <button type="button" data-go="studio">みる・きく</button>
+        <button type="button" data-go="soudan">たのむ</button>
+        <button type="button" data-go="gacha">ガチャ</button>
+        <button type="button" data-go="board">けいさい</button>
+        <button type="button" data-go="yakuba">はっこうもと</button>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- WINDOW (dialog) -->
+  <div class="dlg" id="dlg" hidden>
+    <div class="dlg__win win" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+      <header class="dlg__head">
+        <h2 class="dlg__title" id="dlg-title"></h2>
+        <button class="dlg__close" id="dlg-close" type="button" aria-label="とじる">✕ とじる</button>
       </header>
+      <div class="dlg__body" id="dlg-body"></div>
+    </div>
+  </div>
 
-      <div class="group">
-        <h3 class="group__label reveal">作品</h3>
-        <div class="cards">
-          <article class="card card--series reveal">
-            <img class="card__thumb" src="img/shoin-umi-wo-wataru.png" alt="歴史じんぶつRPG" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">歴史じんぶつRPG</h4>
-              <p class="card__desc">歴史を、「読む」から「遊ぶ」に。<br />吉田松陰『松陰、海をわたる』にはじまり、小栗上野介『ネジ一本の夢』、広瀬淡窓『みな、よろし。』、安積艮斎『先生の先生』、緒方洪庵『いのちを、つなぐ』、福沢諭吉『ひとりで、立つ』、高野長英『長英、走る』、大村益次郎『二つの塾、ひとつの道』、勝海舟『海舟、江戸をまもる』の幕末編9作。菅原道真『道真、神になる』の平安編、稗田阿礼の神話編もつづきます。ブラウザでも遊べる史実ファミコン風RPG。iOSアプリも公開中。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpe-bakumatsu-rpg.vercel.app/" target="_blank" rel="noopener noreferrer">シリーズページを見る<span aria-hidden="true">&rarr;</span></a>
-                <a class="btn btn--ghost" href="https://apps.apple.com/jp/app/%E3%81%82%E3%82%8A%E3%81%9D%E3%81%86%E3%81%A7%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F-%E6%AD%B4%E5%8F%B2%E3%81%98%E3%82%93%E3%81%B6%E3%81%A4rpg/id6835868892" target="_blank" rel="noopener noreferrer">iOS版 App Store<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.03s">
-            <div class="card__body">
-              <h4 class="card__title">必殺！幕末将棋</h4>
-              <p class="card__desc">幕末の偉人たちが駒になり、一手ごとに必殺技が炸裂する5五将棋。初心者向けの移動ガイドつき。ブラウザとiOSアプリで遊べます。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://bakumatsu-shogi.vercel.app/" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-                <a class="btn btn--ghost" href="https://apps.apple.com/jp/app/%E5%87%BA%E9%99%A3-%E5%B9%95%E6%9C%AB%E5%B0%86%E6%A3%8B/id6835868210" target="_blank" rel="noopener noreferrer">iOS版 App Store<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>          <article class="card reveal" style="--delay:0.06s">
-            <div class="card__body">
-              <h4 class="card__title">年間30日しか開かなかった館の、夜の当番</h4>
-              <p class="card__desc">閉館後の考古民俗館を巡回する、物語クリア型の軽いホラーゲーム。現在テスト公開中です。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://yoru-no-touban.vercel.app" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.12s">
-            <div class="card__body">
-              <h4 class="card__title">ドロボ＆メイタン！逃走アドレナリン</h4>
-              <p class="card__desc">やさしい怪盗になって探偵から逃げ切る、タテ型3D逃走ゲーム。全5ステージ。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://dorobo-meitan.vercel.app" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.15s">
-            <div class="card__body">
-              <h4 class="card__title">世界一さりげないヒーロー ～世界一恥ずかしがりやな最強～</h4>
-              <p class="card__desc">本当は世界一強いのに、見られたら終わり。人混みにまぎれて悪魔を倒す、全6ステージのアクションゲーム。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://sarigenai-hero.vercel.app" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>          <article class="card reveal" style="--delay:0.18s">
-            <img class="card__thumb" src="img/bakumatsu-manabi-tabi.png" alt="幕末まなび旅" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">幕末まなび旅</h4>
-              <p class="card__desc">幕末の十の学び舎を歩いてめぐり、素読・解読・話しあい・算術など、当時の子どもと同じやり方で学ぶ追体験アプリ。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpedesu.github.io/bakumatsu-manabi-tabi/" target="_blank" rel="noopener noreferrer">めぐってみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.24s">
-            <img class="card__thumb" src="img/sekibo-otodoke.png" alt="石棒おとどけ道中" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">石棒おとどけ道中</h4>
-              <p class="card__desc">山で原石をひろい、工房で石棒をつくり、縄文のムラへ届ける。1074本をおとどけする、世界初の石棒おとどけアクション。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://sekibo-otodoke-lp.vercel.app/" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.30s">
-            <img class="card__thumb" src="img/sekibo-scanner.png" alt="石棒スキャナー" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">石棒スキャナー</h4>
-              <p class="card__desc">身の回りのバーコードをスキャンして縄文の遺物を発掘。全211種をコンプリートして、せきぼっちを育てよう。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpedesu.github.io/sekibo-scanner/lp/" target="_blank" rel="noopener noreferrer">発掘する<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.36s">
-            <img class="card__thumb" src="img/kakera-no-tabi.png" alt="かけらの旅" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">かけらの旅</h4>
-              <p class="card__desc">博物館で目を覚ましたあるこどもが、なくしたかけらを返しに夜を旅する。全14章のファミコン風Web RPG。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://kakera-no-tabi-lp.vercel.app/" target="_blank" rel="noopener noreferrer">遊んでみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.42s">
-            <img class="card__thumb" src="img/shu-chu-chu.png" alt="シュウチュウチュウ" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">シュウチュウチュウ</h4>
-              <p class="card__desc">隣にいて、18分ごとに背中を押してくれる集中力継続PWA。休憩は強制せず、無視してもOK。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shu-chu-chu.vercel.app/app/" target="_blank" rel="noopener noreferrer">試してみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.48s">
-            <img class="card__thumb" src="img/samurai.png" alt="Samurai Reply" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">Samurai Reply（サムライリプライ）</h4>
-              <p class="card__desc">返信メッセージをAIが代わりに書くWebアプリ。ヒーロー・禅・おばあちゃん・ツンデレ・侍の5キャラで対応。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://samurai-reply-lp.vercel.app/" target="_blank" rel="noopener noreferrer">試してみる<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:0.48s">
-            <img class="card__thumb" src="img/setsuna.png" alt="セツナノート" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">セツナノート</h4>
-              <p class="card__desc">AI作曲・画像生成・動画生成を組み合わせたミュージックビデオ作品。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://www.youtube.com/@setsunanote" target="_blank" rel="noopener noreferrer">YouTube で見る<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
+  <noscript>
+    <div class="noscript">
+      <p>この町を歩くには JavaScript が必要です。作品の一覧は <a href="list.html">リスト版</a> または <a href="works/">制作目録</a> からご覧ください。</p>
+      <p><a href="https://note.com/shunpedesu">note</a> ／ <a href="https://x.com/shunpedesu">X</a> ／ <a href="privacy.html">プライバシーポリシー</a></p>
+    </div>
+  </noscript>
 
-      <div class="group">
-        <h3 class="group__label reveal">石棒クラブ関連・その他のゲーム</h3>
-        <ul class="game-list reveal">
-          <li>5分で縄文人！石棒をつくろう！</li>
-          <li>セキボウタイピング（Sekibotyping）</li>
-          <li>セキボトリス（Sekibotris）</li>
-          <li>あゆのぼうけん せきぼうくんのぎゃくしゅう</li>
-          <li>せきぼうにたくせきぼう</li>
-        </ul>
-        <p class="project__more reveal">
-          <a href="https://plicy.net/User/59668" target="_blank" rel="noopener noreferrer">plicy.net でプレイする <span aria-hidden="true">&rarr;</span></a>
-        </p>
-      </div>
-    </section>
-
-    <hr class="sep" />
-
-    <!-- セクション② チームグンマサイタマゲーム -->
-    <section id="sec-gunma" class="project" aria-label="チームグンマサイタマゲーム">
-      <header class="project__head reveal">
-        <p class="project__index">02</p>
-        <h2 class="project__title">チームグンマサイタマゲーム</h2>
-        <p class="project__lead">群馬・埼玉を舞台にしたインディーゲームチーム。ローカルな風土をゲームに変える。</p>
-      </header>
-
-      <p class="project__more reveal">
-        <a href="team-gunma-saitama-game/">公式LPを見る <span aria-hidden="true">&rarr;</span></a>
-      </p>
-
-      <div class="group">
-        <h3 class="group__label reveal">ゲーム</h3>
-        <div class="cards">
-          <article class="card reveal">
-            <img class="card__thumb" src="img/gunma-hazard.png" alt="GUNMA HAZARD キービジュアル" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">GUNMA HAZARD（グンマハザード）</h4>
-              <p class="card__desc">群馬の廃旅館を舞台に、怪物から逃げながら上毛かるたクイズを解いて脱出するホラー謎解きゲーム。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpedesu.github.io/gunma-hazard/lp/" target="_blank" rel="noopener noreferrer">プレイする<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:.06s">
-            <img class="card__thumb" src="img/karakkaze.png" alt="からっかぜの夜 スクリーンショット" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">からっかぜの夜 ～四万温泉に集いし者たち</h4>
-              <p class="card__desc">大雪で孤立した四万温泉の旅館。5人の客と3人のスタッフが巻き込まれる密室ミステリーサウンドノベル。ブラウザで無料プレイ可能。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpedesu.github.io/karakkaze-lp/" target="_blank" rel="noopener noreferrer">プレイする<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:.12s">
-            <img class="card__thumb" src="img/gunma-monsters.png" alt="群馬モンスターズ" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">群馬モンスターズ</h4>
-              <p class="card__desc">全国でも遊べる、群馬で深くなる。GPS × 8bit × 群馬の本気。ブラウザでもiOSアプリでも遊べます。120体のモンスター、群馬でしか会えないモンスターも。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://gunma-monsters.vercel.app/lp.html" target="_blank" rel="noopener noreferrer">プレイする<span aria-hidden="true">&rarr;</span></a>
-                <a class="btn btn--ghost" href="https://apps.apple.com/jp/app/%E7%BE%A4%E9%A6%AC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA/id6834404185" target="_blank" rel="noopener noreferrer">iOS版 App Store<span aria-hidden="true">&rarr;</span></a>
-                <a class="btn btn--ghost" href="https://gunma-monsters.vercel.app/dex/" target="_blank" rel="noopener noreferrer">公開図鑑を見る<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="group">
-        <h3 class="group__label reveal">ポッドキャスト</h3>
-        <div class="podcast reveal">
-          <div class="podcast__body">
-            <h4 class="podcast__title">ラジオ・グンマサイタマ</h4>
-            <p class="podcast__desc">群馬と埼玉のローカルな話題を、AIが毎日お届けするポッドキャスト。作業のおともにどうぞ。</p>
-            <div class="podcast__actions">
-              <a class="btn" href="https://open.spotify.com/show/033Nx6hE7l69wFzdDq6xWj" target="_blank" rel="noopener noreferrer">Spotify で聴く<span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <iframe class="podcast__player" title="ラジオ・グンマサイタマ（Spotify）" src="https://open.spotify.com/embed/show/033Nx6hE7l69wFzdDq6xWj?utm_source=generator" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
-      </div>
-
-    </section>
-
-    <hr class="sep" />
-
-    <!-- セクション③ 人生1ミリ研究所 -->
-    <section id="sec-1mm" class="project" aria-label="人生1ミリ研究所">
-      <header class="project__head reveal">
-        <p class="project__index">03</p>
-        <h2 class="project__title">人生1ミリ研究所</h2>
-        <p class="project__lead">頑張るより1ミリだけ。小さな変化に気づくことで、人生は動きだす。</p>
-      </header>
-
-      <div class="group">
-        <h3 class="group__label reveal">著書</h3>
-        <div class="cards">
-          <article class="card reveal">
-            <img class="card__thumb card__thumb--book" src="img/1mm-book.jpg" alt="宇宙一やさしい人生を1ミリだけ動かす本 表紙" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">宇宙一やさしい人生を1ミリだけ動かす本</h4>
-              <p class="card__desc">頑張れない日のための、1ミリだけの本。</p>
-              <p class="card__price">¥380</p>
-              <div class="card__actions">
-                <a class="btn" href="https://www.amazon.co.jp/dp/B0G528SXVH" target="_blank" rel="noopener noreferrer">Amazon で読む<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:.06s">
-            <img class="card__thumb card__thumb--book" src="img/yohaku.jpg" alt="余白のきづきかた 表紙" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">余白のきづきかた ―何もしない1ミリが、あなたを取り戻す</h4>
-              <p class="card__desc">「説明できない時間」の中に、人が戻ってくる場所がある。</p>
-              <p class="card__price">¥490</p>
-              <div class="card__actions">
-                <a class="btn" href="https://www.amazon.co.jp/dp/B0GR6Z1VVY" target="_blank" rel="noopener noreferrer">Amazon で読む<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="group">
-        <h3 class="group__label reveal">アプリ</h3>
-        <div class="cards">
-          <article class="card reveal">
-            <img class="card__thumb" src="img/1mm-app.png" alt="今日の1ミリ アプリ" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">今日の1ミリ</h4>
-              <p class="card__desc">スマホを置いて、1ミリを記録するアプリ。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://shunpedesu.github.io/kyou-no-1mm-lp/" target="_blank" rel="noopener noreferrer">開く<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:.06s">
-            <img class="card__thumb" src="img/ant-colony.svg" alt="アリコロニー研究室" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">アリコロニー研究室</h4>
-              <p class="card__desc">操作なし。ただアリの群れを観察するための観察室。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://ant-colony-app.vercel.app/" target="_blank" rel="noopener noreferrer">v1 で開く<span aria-hidden="true">&rarr;</span></a>
-                <a class="btn btn--ghost" href="https://ant-colony-app-v2.vercel.app/" target="_blank" rel="noopener noreferrer">v2 で開く<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card reveal" style="--delay:.12s">
-            <img class="card__thumb" src="img/1mm-piano.svg" alt="1mm PIANO" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">1mm PIANO</h4>
-              <p class="card__desc">左手でコード、右手でメロディー。広告・ログイン・アクセス解析なしで気軽に弾けるピアノアプリ。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://1mm-piano.vercel.app/" target="_blank" rel="noopener noreferrer">開く<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="group">
-        <h3 class="group__label reveal">開発中アプリ</h3>
-        <div class="cards">
-          <article class="card card--wip reveal">
-            <img class="card__thumb" src="img/kizukinote.png" alt="きづきノート" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">きづきノート</h4>
-              <p class="card__desc">今日の『きづき』は、1ミリでいい。ひとことのメモが、いつのまにか「自分を知る記録」になります。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://kizukinote-lp.vercel.app/" target="_blank" rel="noopener noreferrer">詳しく見る<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card card--wip reveal" style="--delay:.06s">
-            <div class="card__thumb card__thumb--placeholder" aria-hidden="true"><span>カチカン</span></div>
-            <div class="card__body">
-              <h4 class="card__title">カチカン</h4>
-              <p class="card__desc">全く新しい家計簿アプリ。「いくら使ったか」ではなく「大切なものにいくら使えたか」を記録することで、お金を通じて自分の価値観を発見できます。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://kachikan-lp-deploy.vercel.app/" target="_blank" rel="noopener noreferrer">詳しく見る<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="card card--wip reveal" style="--delay:.12s">
-            <img class="card__thumb" src="img/mentor.png" alt="1ミリメンター" loading="lazy" />
-            <div class="card__body">
-              <h4 class="card__title">1ミリメンター</h4>
-              <p class="card__desc">あなたを変えるAIではなく、あなたに合う伴走者を。名前と人格を持つメンター候補から今のあなたに合う1人を選び、毎日の問いと週次レビューで今日を少し前へ。</p>
-              <div class="card__actions">
-                <a class="btn" href="https://mentor-lp-site.vercel.app/" target="_blank" rel="noopener noreferrer">詳しく見る<span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <p class="project__more reveal">
-        <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">noteマガジンを読む <span aria-hidden="true">&rarr;</span></a>
-      </p>
-    </section>
-
-    <hr class="sep" />
-
-    <!-- セクション④ メディア掲載・実績 -->
-    <section id="sec-media" class="project" aria-label="メディア掲載・実績">
-      <header class="project__head reveal">
-        <p class="project__index">04</p>
-        <h2 class="project__title">メディア掲載・実績</h2>
-        <p class="project__lead">これまでのゲーム制作が取り上げられた記事・動画・寄稿。</p>
-      </header>
-
-      <div class="group">
-        <ul class="media-list reveal">
-            <li class="media-list__item">
-              <span class="media-list__meta">2026.07.29<span class="media-list__kind">プレスリリース</span></span>
-              <a class="media-list__title" href="https://www.value-press.com/pressrelease/378203" target="_blank" rel="noopener noreferrer">群馬愛から誕生！GPS位置情報ゲーム『群馬モンスターズ』公開</a>
-              <span class="media-list__work">群馬モンスターズ</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">2025.06.12<span class="media-list__kind">飛騨市公式サイト</span></span>
-              <a class="media-list__title" href="https://www.city.hida.gifu.jp/site/koho/2025-06-12.html" target="_blank" rel="noopener noreferrer">石棒やアユをモチーフにしたゲームのプレイ動画を実況配信</a>
-              <span class="media-list__work">あゆのぼうけん せきぼうくんのぎゃくしゅう</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">2025.06.06<span class="media-list__kind">中日新聞</span></span>
-              <a class="media-list__title" href="https://www.chunichi.co.jp/article/1078291" target="_blank" rel="noopener noreferrer">アユビームで『石棒くん』を打て！　宮川・考古民俗館のファンが新ゲーム</a>
-              <span class="media-list__work">あゆのぼうけん せきぼうくんのぎゃくしゅう</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">動画<span class="media-list__kind">YouTube（石棒クラブ）</span></span>
-              <a class="media-list__title" href="https://www.youtube.com/watch?v=F3lhMG9tG9I&amp;t=1783s" target="_blank" rel="noopener noreferrer">三好課長補佐石棒シューティングへの挑戦！！</a>
-              <span class="media-list__work">あゆのぼうけん せきぼうくんのぎゃくしゅう</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">2023.11.22<span class="media-list__kind">中日新聞</span></span>
-              <a class="media-list__title" href="https://www.chunichi.co.jp/article/810455" target="_blank" rel="noopener noreferrer">石棒で縄文人と交流するRPG「せきぼうにたくせきぼう」　ゆるさにこだわり</a>
-              <span class="media-list__work">せきぼうにたくせきぼう</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">動画<span class="media-list__kind">YouTube（石棒クラブ）</span></span>
-              <a class="media-list__title" href="https://www.youtube.com/watch?v=PslRFHAmizY" target="_blank" rel="noopener noreferrer">三好係長、石棒RPGへの挑戦！</a>
-              <span class="media-list__work">せきぼうにたくせきぼう</span>
-            </li>
-            <li class="media-list__item">
-              <span class="media-list__meta">書籍<span class="media-list__kind">文学通信</span></span>
-              <a class="media-list__title" href="https://bungaku-report.com/books/ISBN978-4-86766-086-7.html" target="_blank" rel="noopener noreferrer">『人文学を社会に開くには。』第12章「石棒クラブによるコミュニケーションの実践」（共著）</a>
-              <span class="media-list__work">石棒クラブ</span>
-            </li>
-        </ul>
-      </div>
-    </section>
-
-    <hr class="sep" />
-
-    <!-- セクション⑤ 発行元について -->
-    <section id="sec-publisher" class="project" aria-label="発行元について">
-      <header class="project__head reveal">
-        <p class="project__index">05</p>
-        <h2 class="project__title">発行元について</h2>
-        <p class="project__lead">アプリ・ゲームを、世界へ送り出す屋号。</p>
-      </header>
-
-      <div class="group">
-        <div class="publisher-card reveal">
-          <div class="publisher-card__body">
-            <h3 class="publisher-card__name">寄り道クリエイティブ<span class="publisher-card__name-en">（Yorimichi Creative）</span></h3>
-            <p class="publisher-card__desc">
-              クリエイターしゅんぺ、チームグンマサイタマゲーム、人生1ミリ研究所の作品を、<strong>Apple App Store・Google Play・Web</strong> にお届けする「発行元ブランド」です。
-              人生の寄り道から生まれるアプリやゲームを、ひとつの屋号のもとで、まっすぐみなさんの手元に届けます。
-            </p>
-            <dl class="publisher-card__info">
-              <dt>屋号</dt>
-              <dd>寄り道クリエイティブ（Yorimichi Creative）</dd>
-              <dt>運営責任者</dt>
-              <dd>上原 惇（しゅんぺ）</dd>
-              <dt>所在地</dt>
-              <dd>群馬県吾妻郡東吾妻町</dd>
-              <dt>お問い合わせ</dt>
-              <dd>X: <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">@shunpedesu</a> ／ メールは準備中</dd>
-            </dl>
-            <div class="publisher-card__actions">
-              <a class="btn" href="privacy.html">プライバシーポリシー<span aria-hidden="true">&rarr;</span></a>
-              <a class="btn btn--ghost" href="works/">制作目録・ご相談<span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <nav class="footer__links" aria-label="リンク">
-      <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
-      <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="works/">制作目録・ご相談</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-    </nav>
-    <p class="footer__publisher">発行元：寄り道クリエイティブ（Yorimichi Creative）</p>
-    <p class="footer__copy">© 2026 しゅんぺ ／ 寄り道クリエイティブ</p>
-  </footer>
-
-  <script>
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-  </script>
+  <script src="yorimichi.js" defer></script>
 </body>
 </html>

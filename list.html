@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>window.addEventListener('beforeinstallprompt', (e) => e.preventDefault());</script>
+  <title>作品リスト｜クリエイターしゅんぺ｜寄り道クリエイティブ</title>
+  <meta name="description" content="人生の寄り道を、仕事にしている人。ゲーム・アプリ・本・AI作品を「寄り道クリエイティブ」から発行。作品をリストで見るページです。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="クリエイターしゅんぺ" />
+  <meta property="og:title" content="作品リスト｜クリエイターしゅんぺ｜寄り道クリエイティブ" />
+  <meta property="og:description" content="人生の寄り道を、仕事にしている人。ゲーム・アプリ・本・AI作品を「寄り道クリエイティブ」から発行。" />
+  <meta property="og:url" content="https://shunpedesu.github.io/list.html" />
+  <meta property="og:image" content="https://shunpedesu.github.io/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@shunpedesu" />
+  <link rel="canonical" href="https://shunpedesu.github.io/list.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚶</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .view-switch {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border: 1.5px solid var(--ink); border-radius: 999px;
+      font-size: .8rem; text-decoration: none; background: var(--ink); color: #fff !important;
+    }
+    .view-switch:hover { opacity: .85; }
+    .hero__switch { margin-top: 18px; }
+    .hero__switch a { display: inline-block; padding: 10px 20px; border-radius: 999px; background: #1a1a1a; color: #fff; text-decoration: none; font-size: .9rem; }
+    .card__badge { display: inline-block; font-size: .7rem; padding: 0 8px; border-radius: 4px; background: #ff9a3c; color: #000; margin-left: 6px; vertical-align: middle; }
+    .card__badge--wip { background: #ddd; }
+    .card__thumb--placeholder span { font-family: "DotGothic16", "Noto Sans JP", sans-serif; }
+    .site-header__name, .site-header__links a { white-space: nowrap; }
+    @media (max-width: 520px) {
+      .site-header { padding: 12px 14px; }
+      .site-header__links { gap: 12px; font-size: .78rem; }
+      .view-switch span { font-size: .75rem; }
+    }
+    .card__embed { width: 100%; height: 152px; border: 0; border-radius: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-header__name" href="#top">しゅんぺ</a>
+    <nav class="site-header__links" aria-label="リンク">
+      <a class="view-switch" href="./" data-view="town">🎮 <span>ゲームで見る</span></a>
+      <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
+      <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="works/">制作目録</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="紹介">
+      <img class="hero__illust reveal" src="img/shunpe.png" alt="しゅんぺ イラスト" />
+      <h1 class="hero__name reveal" style="--delay:.06s">クリエイターしゅんぺ</h1>
+      <p class="hero__catch reveal" style="--delay:.12s">人生の寄り道を、仕事にしている人</p>
+      <p class="hero__publisher reveal" style="--delay:.15s">発行元 <strong>寄り道クリエイティブ</strong>（Yorimichi Creative）</p>
+      <nav class="hero__nav reveal" style="--delay:.18s" aria-label="セクションへ移動">
+        <a class="hero__nav-btn" href="#sec-game">ゲーム</a>
+        <a class="hero__nav-btn" href="#sec-app">アプリ</a>
+        <a class="hero__nav-btn" href="#sec-book">本</a>
+        <a class="hero__nav-btn" href="#sec-media-works">映像・ラジオ</a>
+        <a class="hero__nav-btn" href="#sec-soudan">制作のご相談</a>
+        <a class="hero__nav-btn" href="#sec-media">メディア掲載・実績</a>
+        <a class="hero__nav-btn" href="#sec-publisher">発行元について</a>
+      </nav>
+      <p class="hero__switch reveal" style="--delay:.2s"><a href="./" data-view="town">🎮 町を歩いて作品を見る（ゲーム版）</a></p>
+    </section>
+
+    <div id="lists"></div>
+
+    <hr class="sep" />
+    <section id="sec-soudan" class="project" aria-label="制作のご相談">
+      <header class="project__head reveal">
+        <p class="project__index">相談</p>
+        <h2 class="project__title">あなたの大切な人・地域の偉人を、ファミコン風RPGに。</h2>
+        <p class="project__lead">ここにある作品と同じつくり方で、ご依頼に合わせた制作をお受けしています。企画・資料調べ・制作・公開まで、ひとりで短い期間で形にします。</p>
+      </header>
+      <div class="group reveal">
+        <ul class="game-list">
+          <li>人物が主人公のファミコン風RPG（地域の偉人、学校や会社の創業者、ご家族など）</li>
+          <li>地域や施設を紹介する、ブラウザで遊べるゲーム・学習アプリ</li>
+          <li>史実・出典つきの、授業や展示で使える教材ゲーム</li>
+        </ul>
+        <div class="card__actions" style="margin-top:16px">
+          <a class="btn" href="mailto:shunuehara888@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する<span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X のDMで相談する<span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="works/">制作目録を見る<span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sep" />
+    <section id="sec-media" class="project" aria-label="メディア掲載・実績">
+      <header class="project__head reveal">
+        <p class="project__index">掲載</p>
+        <h2 class="project__title">メディア掲載・実績</h2>
+        <p class="project__lead">これまでの制作が取り上げられた記事・動画・寄稿。</p>
+      </header>
+      <div class="group"><ul class="media-list reveal" id="media-list"></ul></div>
+    </section>
+
+    <hr class="sep" />
+    <section id="sec-publisher" class="project" aria-label="発行元について">
+      <header class="project__head reveal">
+        <p class="project__index">発行元</p>
+        <h2 class="project__title">発行元について</h2>
+        <p class="project__lead">アプリ・ゲームを、世界へ送り出す屋号。</p>
+      </header>
+      <div class="group">
+        <div class="publisher-card reveal">
+          <div class="publisher-card__body">
+            <h3 class="publisher-card__name">寄り道クリエイティブ<span class="publisher-card__name-en">（Yorimichi Creative）</span></h3>
+            <p class="publisher-card__desc">ゲーム・アプリ・本を、<strong>Apple App Store・Google Play・Web</strong> にお届けする発行元ブランドです。人生の寄り道から生まれた作品を、ひとつの屋号のもとで、まっすぐみなさんの手元に届けます。</p>
+            <dl class="publisher-card__info">
+              <dt>屋号</dt><dd>寄り道クリエイティブ（Yorimichi Creative）</dd>
+              <dt>運営責任者</dt><dd>上原 惇（クリエイターしゅんぺ）</dd>
+              <dt>所在地</dt><dd>群馬県吾妻郡東吾妻町</dd>
+              <dt>お問い合わせ</dt><dd><a href="mailto:shunuehara888@gmail.com">shunuehara888@gmail.com</a> ／ X: <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">@shunpedesu</a></dd>
+            </dl>
+            <div class="publisher-card__actions">
+              <a class="btn" href="privacy.html">プライバシーポリシー<span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn--ghost" href="works/">制作目録・ご相談<span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="リンク">
+      <a href="./" data-view="town">ゲーム版で見る</a>
+      <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
+      <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="works/">制作目録・ご相談</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+    <p class="footer__publisher">発行元：寄り道クリエイティブ（Yorimichi Creative）</p>
+    <p class="footer__copy">© 2026 クリエイターしゅんぺ ／ 寄り道クリエイティブ</p>
+  </footer>
+
+  <noscript><p style="text-align:center;padding:20px">作品の一覧は <a href="works/">制作目録</a> からもご覧いただけます。</p></noscript>
+
+  <script>
+  (() => {
+    // 表示の好みを覚える（ゲーム版へ戻るリンクで解除）
+    try { localStorage.setItem('yr_view', '"list"'); } catch (e) {}
+    document.querySelectorAll('[data-view="town"]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('yr_view', '"town"'); } catch (e) {}
+    }));
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const GROUPS = [
+      { id: 'sec-game', title: 'ゲーム', lead: 'ブラウザで、アプリ不要。すぐ遊べるゲームたち。', types: ['game'] },
+      { id: 'sec-app', title: 'アプリ', lead: '毎日を1ミリだけ動かす、くらしの道具。', types: ['app'] },
+      { id: 'sec-book', title: '本', lead: '頑張れない日のための、小さな本。', types: ['book'] },
+      { id: 'sec-media-works', title: '映像・ラジオ', lead: 'AIでつくる、映像とラジオ。', types: ['video', 'audio'] },
+    ];
+    const card = (w, i) => {
+      const thumb = w.img
+        ? `<img class="card__thumb${w.cover ? ' card__thumb--book' : ''}" src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy" />`
+        : (w.spotify ? '' : `<div class="card__thumb card__thumb--placeholder" aria-hidden="true"><span>${esc(w.title)}</span></div>`);
+      const badge = (w.new ? '<span class="card__badge">NEW</span>' : '') + (w.status === 'wip' ? '<span class="card__badge card__badge--wip">開発中</span>' : '');
+      const links = (w.links || []).map((l, j) => `<a class="btn${j ? ' btn--ghost' : ''}" href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)}<span aria-hidden="true">&rarr;</span></a>`).join('');
+      return `<article class="card${w.status === 'wip' ? ' card--wip' : ''} reveal" style="--delay:${Math.min(i, 8) * 0.04}s">${thumb}
+        <div class="card__body">
+          <h4 class="card__title">${esc(w.title)}${badge}</h4>
+          <p class="card__desc">${esc(w.desc)}</p>
+          ${w.price ? `<p class="card__price">${esc(w.price)}</p>` : ''}
+          ${w.spotify ? `<iframe class="card__embed" title="${esc(w.title)}（Spotify）" src="${esc(w.spotify)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
+          <div class="card__actions">${links}</div>
+        </div></article>`;
+    };
+    fetch('works.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+      document.getElementById('lists').innerHTML = GROUPS.map((g, gi) => {
+        const items = d.works.filter((w) => g.types.includes(w.type));
+        if (!items.length) return '';
+        return `<hr class="sep" /><section id="${g.id}" class="project" aria-label="${esc(g.title)}">
+          <header class="project__head reveal"><p class="project__index">0${gi + 1}</p><h2 class="project__title">${esc(g.title)}</h2><p class="project__lead">${esc(g.lead)}</p></header>
+          <div class="group"><div class="cards">${items.map(card).join('')}</div></div></section>`;
+      }).join('');
+      document.getElementById('media-list').innerHTML = (d.media || []).map((m) => `
+        <li class="media-list__item">
+          <span class="media-list__meta">${esc(m.date)}<span class="media-list__kind">${esc(m.kind)}</span></span>
+          <a class="media-list__title" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.title)}</a>
+          <span class="media-list__work">${esc(m.work)}</span>
+        </li>`).join('');
+      observe();
+      if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    }).catch(observe);
+
+    function observe() {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  })();
+  </script>
+</body>
+</html>
