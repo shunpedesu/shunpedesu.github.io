@@ -48,8 +48,7 @@
       </p>
       <div class="title__hero" id="title-hero" aria-hidden="true"></div>
       <button class="title__start" id="btn-start" type="button">▶ はじめる</button>
-      <p class="title__hint">PRESS START</p>
-      <a class="title__skip" href="list.html">📜 スクロールするリスト版で見る</a>
+      <a class="title__skip" href="list.html">📜 リスト版で見る</a>
       <p class="title__copy">© 2026 寄り道クリエイティブ</p>
     </div>
   </div>
@@ -60,20 +59,22 @@
       <button class="topbar__logo" id="btn-home" type="button">しゅんぺ<small>｜寄り道クリエイティブ</small></button>
       <nav class="topbar__links" aria-label="リンク">
         <a class="topbar__switch" href="list.html" title="スクロールするリスト版に切り替え">📜<span>リスト版</span></a>
-        <a href="en/" lang="en">EN</a>
-        <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
-        <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="works/">制作目録</a>
         <button id="btn-sound" type="button" aria-pressed="false" title="効果音">♪OFF</button>
+        <div class="menuwrap">
+          <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニュー">≡</button>
+          <div class="menu win" id="menu" hidden>
+            <a href="https://note.com/shunpedesu" target="_blank" rel="noopener noreferrer">note</a>
+            <a href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="works/">制作目録</a>
+            <a href="en/" lang="en">English</a>
+            <a href="privacy.html">プライバシー</a>
+          </div>
+        </div>
       </nav>
     </header>
 
     <div class="status" aria-label="ステータス">
-      <span class="status__name">しゅんぺ</span>
-      <span class="status__job">よりみちクリエイター</span>
       <span>さくひん <b data-count="works">0</b></span>
-      <span>ちょしょ <b data-count="books">0</b></span>
-      <span>けいさい <b data-count="media">0</b></span>
       <span class="status__zukan">ずかん <b id="zukan">0</b>/<b id="zukan-total">0</b></span>
     </div>
 
@@ -88,14 +89,9 @@
         <span class="msg__caret" aria-hidden="true">▼</span>
       </div>
       <nav class="cmd win" id="cmd" aria-label="コマンド">
-        <button type="button" data-go="game">あそぶ</button>
-        <button type="button" data-go="lab">つかう</button>
-        <button type="button" data-go="book">よむ</button>
-        <button type="button" data-go="studio">みる・きく</button>
-        <button type="button" data-go="soudan">たのむ</button>
-        <button type="button" data-go="gacha">ガチャ</button>
-        <button type="button" data-go="board">けいさい</button>
-        <button type="button" data-go="yakuba">はっこうもと</button>
+        <button type="button" data-go="game">🎮 あそぶ</button>
+        <button type="button" data-go="soudan">🏮 たのむ</button>
+        <button type="button" data-go="gacha">🎰 ガチャ</button>
       </nav>
     </footer>
   </div>

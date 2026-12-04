@@ -1,280 +1,568 @@
 {
-  "_note": "新作は works の先頭に1件足すだけでOK（上にあるほど新しい扱い）。type: game / app / book / video / audio。tags は絞り込みチップになる。img が無ければドット風サムネを自動生成。hover にサブ画像、clip に mp4 を入れるとホバーで動く。status: wip は開発中扱い（数に入らない）。featured: true で「おすすめ」に出る。",
+  "_note": "新作は works の先頭に1件足すだけでOK（上にあるほど新しい扱い）。type: game / app / book / video / audio。tags は絞り込みチップになる。img が無ければドット風サムネを自動生成。hover にサブ画像、clip に mp4 を入れるとホバーで動く。status: wip は開発中扱い（数に入らない）。featured: true で「おすすめ」に出る。 catch は20字前後の一言（ゲーム版カードに表示）、desc は「くわしく」とリスト版で使う説明文。",
   "works": [
     {
       "id": "sekibo-collection",
       "title": "石棒コレクション",
+      "catch": "石棒から広がる、9つの遊び。",
       "type": "game",
-      "tags": ["石棒"],
+      "tags": [
+        "石棒"
+      ],
       "new": true,
       "desc": "石棒から広がる、9つの遊び。石棒を題材にした自作ゲームを、ひとつにまとめたスマホ向けコレクション。",
-      "links": [{ "label": "あそんでみる", "url": "works/sekibo-collection/" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "works/sekibo-collection/"
+        }
+      ]
     },
     {
       "id": "rekishi-rpg",
       "title": "歴史じんぶつRPG",
+      "catch": "歴史を、読むから遊ぶへ。",
       "type": "game",
-      "tags": ["歴史"],
+      "tags": [
+        "歴史"
+      ],
       "featured": true,
       "count": 9,
       "img": "img/shoin-umi-wo-wataru.png",
       "hover": "img/kaishu-edo-wo-mamoru.png",
       "desc": "歴史を「読む」から「遊ぶ」へ。吉田松陰・小栗上野介・広瀬淡窓・勝海舟ほか、幕末編9作の史実ファミコン風RPG。平安編・神話編もつづきます。",
       "links": [
-        { "label": "シリーズを見る", "url": "https://shunpe-bakumatsu-rpg.vercel.app/" },
-        { "label": "iOS版", "url": "https://apps.apple.com/jp/app/%E3%81%82%E3%82%8A%E3%81%9D%E3%81%86%E3%81%A7%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F-%E6%AD%B4%E5%8F%B2%E3%81%98%E3%82%93%E3%81%B6%E3%81%A4rpg/id6835868892" }
+        {
+          "label": "シリーズを見る",
+          "url": "https://shunpe-bakumatsu-rpg.vercel.app/"
+        },
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/%E3%81%82%E3%82%8A%E3%81%9D%E3%81%86%E3%81%A7%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F-%E6%AD%B4%E5%8F%B2%E3%81%98%E3%82%93%E3%81%B6%E3%81%A4rpg/id6835868892"
+        }
       ]
     },
     {
       "id": "bakumatsu-shogi",
       "title": "必殺！幕末将棋",
+      "catch": "一手ごとに、必殺技が炸裂。",
       "type": "game",
-      "tags": ["歴史"],
+      "tags": [
+        "歴史"
+      ],
       "desc": "幕末の偉人たちが駒になり、一手ごとに必殺技が炸裂する5五将棋。初心者向けの移動ガイドつき。",
       "links": [
-        { "label": "あそんでみる", "url": "https://bakumatsu-shogi.vercel.app/" },
-        { "label": "iOS版", "url": "https://apps.apple.com/jp/app/%E5%87%BA%E9%99%A3-%E5%B9%95%E6%9C%AB%E5%B0%86%E6%A3%8B/id6835868210" }
+        {
+          "label": "あそんでみる",
+          "url": "https://bakumatsu-shogi.vercel.app/"
+        },
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/%E5%87%BA%E9%99%A3-%E5%B9%95%E6%9C%AB%E5%B0%86%E6%A3%8B/id6835868210"
+        }
       ]
     },
     {
       "id": "yoru-no-touban",
       "title": "年間30日しか開かなかった館の、夜の当番",
+      "catch": "閉館後の館を、ひとりで巡回。",
       "type": "game",
-      "tags": ["ホラー"],
+      "tags": [
+        "ホラー"
+      ],
       "desc": "閉館後の考古民俗館を巡回する、物語クリア型の軽いホラーゲーム。テスト公開中。",
-      "links": [{ "label": "あそんでみる", "url": "https://yoru-no-touban.vercel.app" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://yoru-no-touban.vercel.app"
+        }
+      ]
     },
     {
       "id": "dorobo-meitan",
       "title": "ドロボ＆メイタン！逃走アドレナリン",
+      "catch": "やさしい怪盗、逃げ切れるか。",
       "type": "game",
-      "tags": ["アクション"],
+      "tags": [
+        "アクション"
+      ],
       "desc": "やさしい怪盗になって探偵から逃げ切る、タテ型3D逃走ゲーム。全5ステージ。",
-      "links": [{ "label": "あそんでみる", "url": "https://dorobo-meitan.vercel.app" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://dorobo-meitan.vercel.app"
+        }
+      ]
     },
     {
       "id": "sarigenai-hero",
       "title": "世界一さりげないヒーロー",
+      "catch": "見られたら、終わり。",
       "type": "game",
-      "tags": ["アクション"],
+      "tags": [
+        "アクション"
+      ],
       "desc": "本当は世界一強いのに、見られたら終わり。人混みにまぎれて悪魔を倒す、全6ステージのアクション。",
-      "links": [{ "label": "あそんでみる", "url": "https://sarigenai-hero.vercel.app" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://sarigenai-hero.vercel.app"
+        }
+      ]
     },
     {
       "id": "bakumatsu-manabi-tabi",
       "title": "幕末まなび旅",
+      "catch": "幕末の学び舎を、歩いてめぐる。",
       "type": "app",
-      "tags": ["歴史"],
+      "tags": [
+        "歴史"
+      ],
       "img": "img/bakumatsu-manabi-tabi.png",
       "desc": "幕末の十の学び舎を歩いてめぐり、素読・解読・話しあい・算術など、当時の子どもと同じやり方で学ぶ追体験アプリ。",
-      "links": [{ "label": "めぐってみる", "url": "https://shunpedesu.github.io/bakumatsu-manabi-tabi/" }]
+      "links": [
+        {
+          "label": "めぐってみる",
+          "url": "https://shunpedesu.github.io/bakumatsu-manabi-tabi/"
+        }
+      ]
     },
     {
       "id": "sekibo-otodoke",
       "title": "石棒おとどけ道中",
+      "catch": "1074本の石棒を、おとどけ。",
       "type": "game",
-      "tags": ["石棒"],
+      "tags": [
+        "石棒"
+      ],
       "img": "img/sekibo-otodoke.png",
       "desc": "山で原石をひろい、工房で石棒をつくり、縄文のムラへ届ける。1074本をおとどけする、世界初の石棒おとどけアクション。",
-      "links": [{ "label": "あそんでみる", "url": "https://sekibo-otodoke-lp.vercel.app/" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://sekibo-otodoke-lp.vercel.app/"
+        }
+      ]
     },
     {
       "id": "sekibo-scanner",
       "title": "石棒スキャナー",
+      "catch": "バーコードで、縄文を発掘。",
       "type": "game",
-      "tags": ["石棒"],
+      "tags": [
+        "石棒"
+      ],
       "img": "img/sekibo-scanner.png",
       "desc": "身の回りのバーコードをスキャンして縄文の遺物を発掘。全211種をコンプリートして、せきぼっちを育てよう。",
-      "links": [{ "label": "発掘する", "url": "https://shunpedesu.github.io/sekibo-scanner/lp/" }]
+      "links": [
+        {
+          "label": "発掘する",
+          "url": "https://shunpedesu.github.io/sekibo-scanner/lp/"
+        }
+      ]
     },
     {
       "id": "kakera-no-tabi",
       "title": "かけらの旅",
+      "catch": "なくしたかけらを返しに、夜を旅する。",
       "type": "game",
-      "tags": ["石棒"],
+      "tags": [
+        "石棒"
+      ],
       "featured": true,
       "img": "img/kakera-no-tabi.png",
       "desc": "博物館で目を覚ましたあるこどもが、なくしたかけらを返しに夜を旅する。全14章のファミコン風Web RPG。",
-      "links": [{ "label": "あそんでみる", "url": "https://kakera-no-tabi-lp.vercel.app/" }]
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://kakera-no-tabi-lp.vercel.app/"
+        }
+      ]
     },
     {
       "id": "shu-chu-chu",
       "title": "シュウチュウチュウ",
+      "catch": "18分ごとに、そっと背中を押す。",
       "type": "app",
-      "tags": ["くらし"],
+      "tags": [
+        "くらし"
+      ],
       "img": "img/shu-chu-chu.png",
       "desc": "隣にいて、18分ごとに背中を押してくれる集中力継続アプリ。休憩は強制せず、無視してもOK。",
-      "links": [{ "label": "ためしてみる", "url": "https://shu-chu-chu.vercel.app/app/" }]
+      "links": [
+        {
+          "label": "ためしてみる",
+          "url": "https://shu-chu-chu.vercel.app/app/"
+        }
+      ]
     },
     {
       "id": "samurai-reply",
       "title": "Samurai Reply",
+      "catch": "返信は、侍におまかせ。",
       "type": "app",
-      "tags": ["AI"],
+      "tags": [
+        "AI"
+      ],
       "img": "img/samurai.png",
       "desc": "返信メッセージをAIが代わりに書くWebアプリ。ヒーロー・禅・おばあちゃん・ツンデレ・侍の5キャラで対応。",
-      "links": [{ "label": "ためしてみる", "url": "https://samurai-reply-lp.vercel.app/" }]
+      "links": [
+        {
+          "label": "ためしてみる",
+          "url": "https://samurai-reply-lp.vercel.app/"
+        }
+      ]
     },
     {
       "id": "setsuna-note",
       "title": "セツナノート",
+      "catch": "AIでつくる、ミュージックビデオ。",
       "type": "video",
-      "tags": ["AI", "石棒"],
+      "tags": [
+        "AI",
+        "石棒"
+      ],
       "img": "img/setsuna.png",
       "desc": "AI作曲・画像生成・動画生成を組み合わせたミュージックビデオ作品。飛騨市石棒ミュージックビデオ ver.1074 ほか。",
-      "links": [{ "label": "YouTubeで見る", "url": "https://www.youtube.com/@setsunanote" }]
+      "links": [
+        {
+          "label": "YouTubeで見る",
+          "url": "https://www.youtube.com/@setsunanote"
+        }
+      ]
     },
     {
       "id": "plicy-sekibo",
       "title": "石棒ミニゲーム 5作",
+      "catch": "石棒クラブの、ゆるいミニゲーム集。",
       "type": "game",
-      "tags": ["石棒"],
+      "tags": [
+        "石棒"
+      ],
       "count": 5,
       "desc": "5分で縄文人！石棒をつくろう！／セキボウタイピング／セキボトリス／あゆのぼうけん せきぼうくんのぎゃくしゅう／せきぼうにたくせきぼう。",
-      "links": [{ "label": "plicyであそぶ", "url": "https://plicy.net/User/59668" }]
+      "links": [
+        {
+          "label": "plicyであそぶ",
+          "url": "https://plicy.net/User/59668"
+        }
+      ]
     },
     {
       "id": "gunma-monsters",
       "title": "群馬モンスターズ",
+      "catch": "GPS×8bit×群馬の本気。",
       "type": "game",
-      "tags": ["群馬埼玉"],
+      "tags": [
+        "群馬埼玉"
+      ],
       "featured": true,
       "img": "img/gunma-monsters.png",
       "hover": "img/gunma-monsters-play.jpg",
       "desc": "全国でも遊べる、群馬で深くなる。GPS × 8bit × 群馬の本気。120体のモンスター、群馬でしか会えないモンスターも。",
       "links": [
-        { "label": "プレイする", "url": "https://gunma-monsters.vercel.app/lp.html" },
-        { "label": "iOS版", "url": "https://apps.apple.com/jp/app/%E7%BE%A4%E9%A6%AC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA/id6834404185" },
-        { "label": "公開図鑑", "url": "https://gunma-monsters.vercel.app/dex/" }
+        {
+          "label": "プレイする",
+          "url": "https://gunma-monsters.vercel.app/lp.html"
+        },
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/%E7%BE%A4%E9%A6%AC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA/id6834404185"
+        },
+        {
+          "label": "公開図鑑",
+          "url": "https://gunma-monsters.vercel.app/dex/"
+        }
       ]
     },
     {
       "id": "karakkaze",
       "title": "からっかぜの夜 ～四万温泉に集いし者たち",
+      "catch": "雪に閉ざされた、四万温泉の密室。",
       "type": "game",
-      "tags": ["群馬埼玉"],
+      "tags": [
+        "群馬埼玉"
+      ],
       "img": "img/karakkaze.png",
       "desc": "大雪で孤立した四万温泉の旅館。5人の客と3人のスタッフが巻き込まれる密室ミステリーサウンドノベル。",
-      "links": [{ "label": "プレイする", "url": "https://shunpedesu.github.io/karakkaze-lp/" }]
+      "links": [
+        {
+          "label": "プレイする",
+          "url": "https://shunpedesu.github.io/karakkaze-lp/"
+        }
+      ]
     },
     {
       "id": "gunma-hazard",
       "title": "GUNMA HAZARD",
+      "catch": "上毛かるたで、廃旅館から脱出。",
       "type": "game",
-      "tags": ["群馬埼玉", "ホラー"],
+      "tags": [
+        "群馬埼玉",
+        "ホラー"
+      ],
       "img": "img/gunma-hazard.png",
       "desc": "群馬の廃旅館を舞台に、怪物から逃げながら上毛かるたクイズを解いて脱出するホラー謎解きゲーム。",
-      "links": [{ "label": "プレイする", "url": "https://shunpedesu.github.io/gunma-hazard/lp/" }]
+      "links": [
+        {
+          "label": "プレイする",
+          "url": "https://shunpedesu.github.io/gunma-hazard/lp/"
+        }
+      ]
     },
     {
       "id": "radio-gunma-saitama",
       "title": "ラジオ・グンマサイタマ",
+      "catch": "群馬と埼玉を、AIが毎日おとどけ。",
       "type": "audio",
-      "tags": ["群馬埼玉", "AI"],
+      "tags": [
+        "群馬埼玉",
+        "AI"
+      ],
       "spotify": "https://open.spotify.com/embed/show/033Nx6hE7l69wFzdDq6xWj?utm_source=generator",
       "desc": "群馬と埼玉のローカルな話題を、AIが毎日お届けするポッドキャスト。作業のおともにどうぞ。",
-      "links": [{ "label": "Spotifyで聴く", "url": "https://open.spotify.com/show/033Nx6hE7l69wFzdDq6xWj" }]
+      "links": [
+        {
+          "label": "Spotifyで聴く",
+          "url": "https://open.spotify.com/show/033Nx6hE7l69wFzdDq6xWj"
+        }
+      ]
     },
     {
       "id": "book-yohaku",
       "title": "余白のきづきかた ―何もしない1ミリが、あなたを取り戻す",
+      "catch": "何もしない1ミリが、あなたを取り戻す。",
       "type": "book",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "img": "img/yohaku.jpg",
       "cover": true,
       "price": "¥490",
       "desc": "「説明できない時間」の中に、人が戻ってくる場所がある。",
-      "links": [{ "label": "Amazonで読む", "url": "https://www.amazon.co.jp/dp/B0GR6Z1VVY" }]
+      "links": [
+        {
+          "label": "Amazonで読む",
+          "url": "https://www.amazon.co.jp/dp/B0GR6Z1VVY"
+        }
+      ]
     },
     {
       "id": "book-1mm",
       "title": "宇宙一やさしい人生を1ミリだけ動かす本",
+      "catch": "頑張れない日のための、1ミリの本。",
       "type": "book",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "img": "img/1mm-book.jpg",
       "cover": true,
       "price": "¥380",
       "desc": "頑張れない日のための、1ミリだけの本。",
-      "links": [{ "label": "Amazonで読む", "url": "https://www.amazon.co.jp/dp/B0G528SXVH" }]
+      "links": [
+        {
+          "label": "Amazonで読む",
+          "url": "https://www.amazon.co.jp/dp/B0G528SXVH"
+        }
+      ]
     },
     {
       "id": "1mm-piano",
       "title": "1mm PIANO",
+      "catch": "左手でコード、右手でメロディー。",
       "type": "app",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "img": "img/1mm-piano.svg",
       "desc": "左手でコード、右手でメロディー。広告・ログイン・アクセス解析なしで気軽に弾けるピアノアプリ。",
-      "links": [{ "label": "ひらく", "url": "https://1mm-piano.vercel.app/" }]
+      "links": [
+        {
+          "label": "ひらく",
+          "url": "https://1mm-piano.vercel.app/"
+        }
+      ]
     },
     {
       "id": "ant-colony",
       "title": "アリコロニー研究室",
+      "catch": "操作なし。ただ、アリを眺める。",
       "type": "app",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "img": "img/ant-colony.svg",
       "desc": "操作なし。ただアリの群れを観察するための観察室。",
       "links": [
-        { "label": "v1でひらく", "url": "https://ant-colony-app.vercel.app/" },
-        { "label": "v2でひらく", "url": "https://ant-colony-app-v2.vercel.app/" }
+        {
+          "label": "v1でひらく",
+          "url": "https://ant-colony-app.vercel.app/"
+        },
+        {
+          "label": "v2でひらく",
+          "url": "https://ant-colony-app-v2.vercel.app/"
+        }
       ]
     },
     {
       "id": "kyou-no-1mm",
       "title": "今日の1ミリ",
+      "catch": "スマホを置いて、1ミリを記録。",
       "type": "app",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "img": "img/1mm-app.png",
       "desc": "スマホを置いて、1ミリを記録するアプリ。",
-      "links": [{ "label": "ひらく", "url": "https://shunpedesu.github.io/kyou-no-1mm-lp/" }]
+      "links": [
+        {
+          "label": "ひらく",
+          "url": "https://shunpedesu.github.io/kyou-no-1mm-lp/"
+        }
+      ]
     },
     {
       "id": "kizukinote",
       "title": "きづきノート",
+      "catch": "今日のきづきは、1ミリでいい。",
       "type": "app",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "status": "wip",
       "img": "img/kizukinote.png",
       "desc": "今日の『きづき』は、1ミリでいい。ひとことのメモが、いつのまにか「自分を知る記録」になります。",
-      "links": [{ "label": "くわしく", "url": "https://kizukinote-lp.vercel.app/" }]
+      "links": [
+        {
+          "label": "くわしく",
+          "url": "https://kizukinote-lp.vercel.app/"
+        }
+      ]
     },
     {
       "id": "kachikan",
       "title": "カチカン",
+      "catch": "大切なものに、いくら使えた？",
       "type": "app",
-      "tags": ["1ミリ"],
+      "tags": [
+        "1ミリ"
+      ],
       "status": "wip",
       "desc": "「いくら使ったか」ではなく「大切なものにいくら使えたか」を記録して、お金から自分の価値観を見つける家計簿。",
-      "links": [{ "label": "くわしく", "url": "https://kachikan-lp-deploy.vercel.app/" }]
+      "links": [
+        {
+          "label": "くわしく",
+          "url": "https://kachikan-lp-deploy.vercel.app/"
+        }
+      ]
     },
     {
       "id": "1mm-mentor",
       "title": "1ミリメンター",
+      "catch": "あなたに合う、AIの伴走者。",
       "type": "app",
-      "tags": ["1ミリ", "AI"],
+      "tags": [
+        "1ミリ",
+        "AI"
+      ],
       "status": "wip",
       "img": "img/mentor.png",
       "desc": "あなたを変えるAIではなく、あなたに合う伴走者を。毎日の問いと週次レビューで、今日を少し前へ。",
-      "links": [{ "label": "くわしく", "url": "https://mentor-lp-site.vercel.app/" }]
+      "links": [
+        {
+          "label": "くわしく",
+          "url": "https://mentor-lp-site.vercel.app/"
+        }
+      ]
     }
   ],
   "media": [
-    { "date": "2026.07.29", "kind": "プレスリリース", "title": "群馬愛から誕生！GPS位置情報ゲーム『群馬モンスターズ』公開", "url": "https://www.value-press.com/pressrelease/378203", "work": "群馬モンスターズ" },
-    { "date": "2025.06.12", "kind": "飛騨市公式サイト", "title": "石棒やアユをモチーフにしたゲームのプレイ動画を実況配信", "url": "https://www.city.hida.gifu.jp/site/koho/2025-06-12.html", "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう" },
-    { "date": "2025.06.06", "kind": "中日新聞", "title": "アユビームで『石棒くん』を打て！　宮川・考古民俗館のファンが新ゲーム", "url": "https://www.chunichi.co.jp/article/1078291", "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう" },
-    { "date": "動画", "kind": "YouTube（石棒クラブ）", "title": "三好課長補佐石棒シューティングへの挑戦！！", "url": "https://www.youtube.com/watch?v=F3lhMG9tG9I&t=1783s", "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう" },
-    { "date": "2023.11.22", "kind": "中日新聞", "title": "石棒で縄文人と交流するRPG「せきぼうにたくせきぼう」　ゆるさにこだわり", "url": "https://www.chunichi.co.jp/article/810455", "work": "せきぼうにたくせきぼう" },
-    { "date": "動画", "kind": "YouTube（石棒クラブ）", "title": "三好係長、石棒RPGへの挑戦！", "url": "https://www.youtube.com/watch?v=PslRFHAmizY", "work": "せきぼうにたくせきぼう" },
-    { "date": "書籍", "kind": "文学通信", "title": "『人文学を社会に開くには。』第12章「石棒クラブによるコミュニケーションの実践」（共著）", "url": "https://bungaku-report.com/books/ISBN978-4-86766-086-7.html", "work": "石棒クラブ" }
+    {
+      "date": "2026.07.29",
+      "kind": "プレスリリース",
+      "title": "群馬愛から誕生！GPS位置情報ゲーム『群馬モンスターズ』公開",
+      "url": "https://www.value-press.com/pressrelease/378203",
+      "work": "群馬モンスターズ"
+    },
+    {
+      "date": "2025.06.12",
+      "kind": "飛騨市公式サイト",
+      "title": "石棒やアユをモチーフにしたゲームのプレイ動画を実況配信",
+      "url": "https://www.city.hida.gifu.jp/site/koho/2025-06-12.html",
+      "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう"
+    },
+    {
+      "date": "2025.06.06",
+      "kind": "中日新聞",
+      "title": "アユビームで『石棒くん』を打て！　宮川・考古民俗館のファンが新ゲーム",
+      "url": "https://www.chunichi.co.jp/article/1078291",
+      "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう"
+    },
+    {
+      "date": "動画",
+      "kind": "YouTube（石棒クラブ）",
+      "title": "三好課長補佐石棒シューティングへの挑戦！！",
+      "url": "https://www.youtube.com/watch?v=F3lhMG9tG9I&t=1783s",
+      "work": "あゆのぼうけん せきぼうくんのぎゃくしゅう"
+    },
+    {
+      "date": "2023.11.22",
+      "kind": "中日新聞",
+      "title": "石棒で縄文人と交流するRPG「せきぼうにたくせきぼう」　ゆるさにこだわり",
+      "url": "https://www.chunichi.co.jp/article/810455",
+      "work": "せきぼうにたくせきぼう"
+    },
+    {
+      "date": "動画",
+      "kind": "YouTube（石棒クラブ）",
+      "title": "三好係長、石棒RPGへの挑戦！",
+      "url": "https://www.youtube.com/watch?v=PslRFHAmizY",
+      "work": "せきぼうにたくせきぼう"
+    },
+    {
+      "date": "書籍",
+      "kind": "文学通信",
+      "title": "『人文学を社会に開くには。』第12章「石棒クラブによるコミュニケーションの実践」（共著）",
+      "url": "https://bungaku-report.com/books/ISBN978-4-86766-086-7.html",
+      "work": "石棒クラブ"
+    }
   ],
   "rpgCovers": [
-    { "img": "img/shoin-umi-wo-wataru.png", "title": "松陰、海をわたる" },
-    { "img": "img/oguri-neji.png", "title": "ネジ一本の夢" },
-    { "img": "img/minayoroshi.png", "title": "みな、よろし。" },
-    { "img": "img/sensei-no-sensei.png", "title": "先生の先生" },
-    { "img": "img/inochi-wo-tsunagu.png", "title": "いのちを、つなぐ" },
-    { "img": "img/hitori-de-tatsu.png", "title": "ひとりで、立つ" },
-    { "img": "img/choei-hashiru.png", "title": "長英、走る" },
-    { "img": "img/omura-masujiro.png", "title": "二つの塾、ひとつの道" },
-    { "img": "img/kaishu-edo-wo-mamoru.png", "title": "海舟、江戸をまもる" }
+    {
+      "img": "img/shoin-umi-wo-wataru.png",
+      "title": "松陰、海をわたる"
+    },
+    {
+      "img": "img/oguri-neji.png",
+      "title": "ネジ一本の夢"
+    },
+    {
+      "img": "img/minayoroshi.png",
+      "title": "みな、よろし。"
+    },
+    {
+      "img": "img/sensei-no-sensei.png",
+      "title": "先生の先生"
+    },
+    {
+      "img": "img/inochi-wo-tsunagu.png",
+      "title": "いのちを、つなぐ"
+    },
+    {
+      "img": "img/hitori-de-tatsu.png",
+      "title": "ひとりで、立つ"
+    },
+    {
+      "img": "img/choei-hashiru.png",
+      "title": "長英、走る"
+    },
+    {
+      "img": "img/omura-masujiro.png",
+      "title": "二つの塾、ひとつの道"
+    },
+    {
+      "img": "img/kaishu-edo-wo-mamoru.png",
+      "title": "海舟、江戸をまもる"
+    }
   ]
 }

@@ -174,14 +174,14 @@
 
   /* ---------------- spots & layouts ---------------- */
   const SPOTS = {
-    game: { name: 'ゲームセンター', icon: '🎮', kind: 'works', types: ['game'], def: 'おすすめ', intro: 'ブラウザで、アプリ不要。すぐ遊べるゲームたち。' },
-    soudan: { name: 'よろずそうだん所', icon: '🏮', kind: 'soudan' },
-    lab: { name: 'アプリこうぼう', icon: '🧪', kind: 'works', types: ['app'], intro: '毎日を1ミリだけ動かす、くらしの道具。' },
-    book: { name: 'ほんや', icon: '📚', kind: 'works', types: ['book'], intro: '頑張れない日のための、小さな本。' },
-    studio: { name: 'ほうそうきょく', icon: '📡', kind: 'works', types: ['video', 'audio'], intro: 'AIでつくる、映像とラジオ。' },
-    yakuba: { name: 'やくば', icon: '🏛', kind: 'yakuba' },
-    board: { name: 'けいじばん', icon: '📌', kind: 'board' },
-    gacha: { name: 'よりみちガチャ', icon: '🎰', kind: 'gacha' },
+    game: { name: 'ゲーム', title: 'ゲームセンター', icon: '🎮', kind: 'works', types: ['game'], def: 'おすすめ' },
+    soudan: { name: 'そうだん', title: 'よろずそうだん所', icon: '🏮', kind: 'soudan' },
+    lab: { name: 'アプリ', title: 'アプリこうぼう', icon: '🧪', kind: 'works', types: ['app'] },
+    book: { name: 'ほんや', title: 'ほんや', icon: '📚', kind: 'works', types: ['book'] },
+    studio: { name: 'ほうそう', title: 'ほうそうきょく', icon: '📡', kind: 'works', types: ['video', 'audio'] },
+    yakuba: { name: 'やくば', title: 'やくば', icon: '🏛', kind: 'yakuba' },
+    board: { name: 'けいじばん', title: 'けいじばん', icon: '📌', kind: 'board' },
+    gacha: { name: 'ガチャ', title: 'よりみちガチャ', icon: '🎰', kind: 'gacha' },
   };
   const LAYOUTS = {
     wide: {
@@ -330,7 +330,7 @@
       b.type = 'button';
       b.className = 'bld' + (id === 'game' && DATA.works.some((wk) => wk.new) ? ' is-new' : '');
       b.dataset.spot = id;
-      b.setAttribute('aria-label', sp.name + 'に入る');
+      b.setAttribute('aria-label', sp.title + 'に入る');
       b.style.left = x * T + 'px'; b.style.top = y * T + 'px';
       b.style.width = w * T + 'px'; b.style.height = h * T + 'px';
       b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${ART[id](W, H)}</svg><span class="bld__plate"><i aria-hidden="true">${sp.icon}</i>${sp.name}</span>`;
@@ -443,7 +443,7 @@
   function spotAtDoor(x, y) { return Object.keys(doors).find((id) => doors[id][0] === x && doors[id][1] === y); }
   function checkDoor() {
     const id = spotAtDoor(Math.round(hero.x), Math.round(hero.y));
-    if (id) say(`ここは【${SPOTS[id].name}】だ。\nEnter か タップで 入ろう。`, [{ label: '入る', go: () => openSpot(id) }]);
+    if (id) say(`【${SPOTS[id].title}】に入る？`, [{ label: '入る', go: () => openSpot(id) }]);
   }
   // keyboard walking
   const KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
@@ -507,7 +507,7 @@
     lastFocus = document.activeElement;
     dialogOpen = id;
     SFX.open();
-    $('#dlg-title').innerHTML = `<i aria-hidden="true">${sp.icon}</i>${esc(sp.name)}`;
+    $('#dlg-title').innerHTML = `<i aria-hidden="true">${sp.icon}</i>${esc(sp.title)}`;
     const body = $('#dlg-body');
     body.innerHTML = '';
     ({ works: renderWorks, soudan: renderSoudan, board: renderBoard, yakuba: renderYakuba, gacha: renderGacha })[sp.kind](body, sp);
@@ -517,7 +517,7 @@
     win.style.animation = 'none'; void win.offsetWidth; win.style.animation = '';
     $('#dlg-close').focus({ preventScroll: true });
     try { history.replaceState(null, '', '#' + id); } catch { /* noop */ }
-    say(`【${sp.name}】に 入った。`);
+    say(`【${sp.title}】に入った。`);
   }
   function closeDialog(silent) {
     if (!dialogOpen) return;
@@ -543,7 +543,7 @@
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
   function idleLine() {
-    const l = ['つぎは どこに 寄り道しよう？', 'まだ 入っていない 建物も あるみたい。', 'こまったら「ガチャ」を まわしてみよう。'];
+    const l = ['つぎは どこへ？', 'まだ入っていない建物があるよ。', 'まよったら、ガチャ。'];
     return l[(Math.random() * l.length) | 0];
   }
 
@@ -559,15 +559,20 @@
     else if (w.img) thumb = `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.hover ? ` data-hover="${esc(w.hover)}"` : ''}/>`;
     else thumb = `<canvas data-gen="${esc(w.id)}" width="160" height="84" aria-label="${esc(w.title)}"></canvas>`;
     if (w.clip) thumb += `<video data-clip src="${esc(w.clip)}" muted loop playsinline preload="none" style="opacity:0"></video>`;
-    const links = (w.links || []).map((l, i) => `<a class="btn${i ? ' btn--ghost' : ''}" href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)} →</a>`).join('');
+    const ext = (u) => (/^https?:/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : '');
+    const [main, ...subs] = w.links || [];
+    const subHTML = subs.map((l) => `<a class="wcard__sub" href="${esc(l.url)}"${ext(l.url)}>${esc(l.label.replace(/でひらく$/, ''))}</a>`).join('');
+    const title = w.title.replace(/\s*[～―].*$/, '');
     return `<article class="wcard" data-id="${esc(w.id)}">
-      <div class="wcard__thumb${w.cover ? ' is-cover' : ''}"><div class="wcard__badges">${badges.join('')}</div>${thumb}</div>
+      <div class="wcard__thumb${w.cover ? ' is-cover' : ''}"><div class="wcard__badges">${badges.join('')}</div>${subHTML ? `<div class="wcard__subs">${subHTML}</div>` : ''}${thumb}</div>
       <div class="wcard__body">
-        <h3 class="wcard__title">${esc(w.title)}</h3>
-        <div class="wcard__tags">${esc(TYPE_LABEL[w.type] || '')}${(w.tags || []).map((t) => ' #' + esc(t)).join('')}</div>
-        <p class="wcard__desc">${esc(w.desc)}</p>
-        ${w.price ? `<div class="wcard__price">${esc(w.price)}</div>` : ''}
-        <div class="wcard__actions">${links}</div>
+        <h3 class="wcard__title">${esc(title)}</h3>
+        <p class="wcard__catch">${esc(w.catch || w.desc)}</p>
+        <div class="wcard__foot">
+          ${main ? `<a class="btn" href="${esc(main.url)}"${ext(main.url)}>${esc(main.label)} →</a>` : ''}
+          ${w.price ? `<span class="wcard__price">${esc(w.price)}</span>` : ''}
+          ${w.catch && w.desc ? `<details class="wcard__more"><summary>くわしく</summary><p>${esc(w.desc)}</p></details>` : ''}
+        </div>
       </div></article>`;
   }
   const GEN_COLORS = [['#2a1f5c', '#ff9a3c'], ['#123a2a', '#7dff6a'], ['#3a1212', '#ffe04f'], ['#10284a', '#4ff0ff'], ['#3a1238', '#ff8ad8']];
@@ -660,8 +665,7 @@
     const tagSet = new Set(list.flatMap((w) => w.tags || []));
     const tags = TAG_ORDER.filter((t) => t === 'すべて' || (t === 'おすすめ' ? list.some((w) => w.featured) : tagSet.has(t)));
     let current = sp.def && tags.includes(sp.def) ? sp.def : 'すべて';
-    body.innerHTML = `<p class="dlg__intro">${esc(sp.intro || '')}　<span style="color:#fff">${list.length}件</span></p>
-      ${tags.length > 2 ? `<div class="chips" role="group" aria-label="しぼりこみ">${tags.map((t) => `<button class="chip" type="button" data-tag="${esc(t)}">${t === 'おすすめ' ? '★ ' : t === 'すべて' ? '' : '#'}${esc(t)}</button>`).join('')}</div>` : ''}
+    body.innerHTML = `${tags.length > 2 ? `<div class="chips" role="group" aria-label="しぼりこみ">${tags.map((t) => `<button class="chip" type="button" data-tag="${esc(t)}">${t === 'おすすめ' ? '★' : t === 'すべて' ? '' : '#'}${esc(t)}</button>`).join('')}<span class="chips__count">${list.length}件</span></div>` : ''}
       <div data-pager></div>`;
     const pagerEl = $('[data-pager]', body);
     const draw = () => {
@@ -686,7 +690,7 @@
         <div class="note__title">${esc(m.title)}</div>
         <div class="note__work">関連：${esc(m.work)}</div>
       </a>`).join('')}</div>`);
-    body.innerHTML = `<p class="dlg__intro">これまでの制作が取り上げられた、記事・動画・寄稿のはりがみ。</p><div data-pager></div>`;
+    body.innerHTML = `<div data-pager></div>`;
     const el = $('[data-pager]', body);
     makePager(el, html, { per: 1 });
     $('.pager__track', el).style.gap = '0px';
@@ -696,25 +700,18 @@
     const covers = DATA.rpgCovers.concat(DATA.rpgCovers);
     body.innerHTML = `
       <p class="soudan__lead">あなたの大切な人・地域の偉人を、<br>ファミコン風RPGに。</p>
-      <p class="soudan__sub">ここにある作品と同じつくり方で、ご依頼に合わせた制作をお受けしています。企画・資料調べ・制作・公開まで、ひとりで短い期間で形にします。</p>
       <div class="marquee" aria-label="制作したRPGの例"><div class="marquee__track">${covers.map((c) => `<figure><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy"/><figcaption>${esc(c.title)}</figcaption></figure>`).join('')}</div></div>
-      <div class="soudan__grid">
-        <div class="soudan__box"><h3>▶ つくれるもの</h3><ul>
-          <li>人物が主人公のファミコン風RPG（地域の偉人、学校や会社の創業者、ご家族など）</li>
-          <li>地域や施設を紹介する、ブラウザで遊べるゲーム・学習アプリ</li>
-          <li>史実・出典つきの、授業や展示で使える教材ゲーム</li></ul></div>
-        <div class="soudan__box"><h3>▶ すすめかた</h3><ol>
-          <li>ご相談（だれを・何を主人公にしたいか）</li>
-          <li>資料調べ・シナリオづくり</li>
-          <li>制作・試遊していただき調整</li>
-          <li>ブラウザで公開（アプリ不要）</li></ol></div>
-      </div>
+      <ol class="steps">
+        <li><span aria-hidden="true">💬</span>相談</li>
+        <li><span aria-hidden="true">📜</span>シナリオ</li>
+        <li><span aria-hidden="true">🛠</span>制作</li>
+        <li><span aria-hidden="true">🎮</span>公開</li>
+      </ol>
       <div class="soudan__cta">
-        <a class="btn btn--big" href="mailto:shunuehara888@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">✉ メールで相談する</a>
-        <a class="btn btn--ghost btn--big" href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">X のDMで相談する</a>
-        <a class="btn btn--ghost" href="works/">制作目録を見る →</a>
-      </div>
-      <p class="soudan__note">「だれを・何を主人公にしたいか」「使う場面（展示・授業・プレゼントなど）」「ご希望の時期」をお知らせください。</p>`;
+        <a class="btn btn--big" href="mailto:shunuehara888@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">✉ メールで相談</a>
+        <a class="soudan__link" href="https://x.com/shunpedesu" target="_blank" rel="noopener noreferrer">XのDM</a>
+        <a class="soudan__link" href="works/">制作目録</a>
+      </div>`;
   }
 
   function renderYakuba(body) {
@@ -741,7 +738,7 @@
         <div class="capsule" id="cap"><svg viewBox="0 0 20 20"><g class="cap-top"><path d="M2 10a8 8 0 0 1 16 0z" fill="#ff5a5a"/></g><g class="cap-bot"><path d="M2 10a8 8 0 0 0 16 0z" fill="#fff"/></g></svg></div>
       </div>
       <div class="gacha__side" id="gside">
-        <p class="gacha__msg">1かい 0円。なにが出るかは おたのしみ。<br>まだ出会っていない さくひんが 出やすいよ。</p>
+        <p class="gacha__msg">1かい 0円。なにが出るかな？</p>
         <div class="gacha__btns"><button class="btn btn--big" type="button" id="gspin">🎰 まわす</button></div>
       </div></div>`;
     const spin = () => {
@@ -805,10 +802,10 @@
 
   /* ---------------- boot ---------------- */
   function greet() {
-    say('やあ、しゅんぺです。\n人生の寄り道を、仕事にしています。気になる建物を タップしてね。', [
+    say('やあ、しゅんぺです。どこに寄り道する？', [
       { label: 'まず あそぶ', go: () => goTo('game') },
-      { label: '制作を 相談する', go: () => goTo('soudan') },
-      { label: '掲載実績を 見る', go: () => goTo('board') },
+      { label: '相談する', go: () => goTo('soudan') },
+      { label: '実績を見る', go: () => goTo('board') },
     ]);
   }
   const ready = fetch('works.json', { cache: 'no-cache' })
@@ -844,6 +841,9 @@
   $('#title').addEventListener('click', (e) => { if (!e.target.closest('a')) start(); });
   $('#btn-home').addEventListener('click', () => { closeDialog(); greet(); });
   $$('#cmd button').forEach((b) => b.addEventListener('click', () => goTo(b.dataset.go)));
+  const mbtn = $('#btn-menu'), mpanel = $('#menu');
+  mbtn.addEventListener('click', (e) => { e.stopPropagation(); const open = mpanel.hidden; mpanel.hidden = !open; mbtn.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', (e) => { if (!mpanel.hidden && !e.target.closest('#menu')) { mpanel.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); } });
   const sbtn = $('#btn-sound');
   const syncSound = () => { sbtn.setAttribute('aria-pressed', String(sound)); sbtn.textContent = sound ? '♪ON' : '♪OFF'; };
   syncSound();
