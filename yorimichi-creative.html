@@ -66,17 +66,32 @@
       .business { grid-template-columns: 105px 1fr; font-size: .9rem; }
     }
     @media print {
-      @page { size: A4; margin: 17mm 18mm; }
-      body { background: #fff; font-size: 10pt; line-height: 1.65; print-color-adjust: exact; }
+      @page { size: A4; margin: 11mm 14mm; }
+      body { background: #fff; font-size: 8.5pt; line-height: 1.48; print-color-adjust: exact; }
       .page { width: auto; max-width: none; }
-      .top { padding: 0 0 12px; }
+      .top { padding: 0 0 5px; font-size: 8pt; }
       .top nav, footer nav { display: none; }
-      .hero { padding: 22px 0 20px; }
-      h1 { font-size: 25pt; }
-      section { padding: 18px 0; break-inside: avoid; }
-      .activity, .achievement, .flow li, .cta { break-inside: avoid; }
+      .hero { padding: 8px 0 11px; }
+      .eyebrow { font-size: 7pt; }
+      h1 { margin: 5px 0 8px; font-size: 20pt; }
+      .hero__lead { font-size: 9pt; }
+      .hero__note { margin-top: 7px; font-size: 7.5pt; }
+      main { padding-bottom: 0; }
+      section { padding: 10px 0; break-inside: auto; }
+      h2 { margin-bottom: 6px; font-size: 11pt; }
+      p { margin-bottom: 6px; }
+      .activities, .achievements { gap: 6px; margin-top: 8px; }
+      .activity, .achievement { padding: 8px 10px; border-radius: 6px; }
+      .activity h3, .achievement h3 { margin-bottom: 3px; font-size: 8.5pt; }
+      .activity p, .achievement p, .achievement a { font-size: 7.5pt; }
+      .flow { gap: 5px; margin-top: 8px; }
+      .flow li { padding: 7px; font-size: 7.5pt; }
+      .business { grid-template-columns: 100px 1fr; margin-top: 8px; font-size: 8pt; }
+      .business dt, .business dd { padding: 5px 0; }
+      .business dt { font-size: 7.5pt; }
+      .cta { padding: 10px 14px; }
+      footer { padding: 8px 0 0; font-size: 7pt; }
       a { color: inherit; text-decoration: none; }
-      footer { padding-bottom: 0; }
     }
   </style>
 </head>
