@@ -40,6 +40,11 @@
     .activity p { margin: 0; color: var(--muted); font-size: .92rem; }
     .examples { margin: 14px 0 0; padding-left: 1.25em; }
     .examples li { padding: 3px 0; }
+    .achievements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .achievement { padding: 18px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .achievement h3 { margin: 0 0 7px; font-size: 1rem; }
+    .achievement p { margin: 0 0 8px; color: var(--muted); font-size: .91rem; }
+    .achievement a { font-size: .88rem; }
     .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
     .flow li { position: relative; padding: 16px 13px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-size: .91rem; }
     .flow li::before { counter-increment: step; content: "0" counter(step); display: block; margin-bottom: 5px; color: var(--green); font-size: .76rem; font-weight: 700; }
@@ -56,6 +61,7 @@
       .top { align-items: flex-start; }
       .top nav { justify-content: flex-end; flex-wrap: wrap; gap: 5px 12px; font-size: .78rem; }
       .activities { grid-template-columns: 1fr; }
+      .achievements { grid-template-columns: 1fr; }
       .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .business { grid-template-columns: 105px 1fr; font-size: .9rem; }
     }
@@ -68,7 +74,7 @@
       .hero { padding: 22px 0 20px; }
       h1 { font-size: 25pt; }
       section { padding: 18px 0; break-inside: avoid; }
-      .activity, .flow li, .cta { break-inside: avoid; }
+      .activity, .achievement, .flow li, .cta { break-inside: avoid; }
       a { color: inherit; text-decoration: none; }
       footer { padding-bottom: 0; }
     }
@@ -107,15 +113,40 @@
       </section>
 
       <section aria-labelledby="examples-title">
-        <h2 id="examples-title">制作分野の例</h2>
-        <p>地域の題材を遊びに変えるゲーム、毎日の小さな変化を記録するアプリ、人生を少しだけ見つめ直す本など、分野を越えて制作しています。</p>
-        <ul class="examples">
-          <li>群馬・埼玉の風土や文化を題材にしたインディーゲーム</li>
-          <li>縄文文化や考古学、地域の歴史を楽しく知るデジタル作品</li>
-          <li>「人生を変えなくていい、1ミリだけでいい」という考えをもとにした本やアプリ</li>
-          <li>AIやWeb技術を活用した音楽・映像・インタラクティブ作品</li>
-        </ul>
-        <p style="margin-top:16px"><a href="works/">作品・制作実績を見る →</a></p>
+        <h2 id="examples-title">主な実績・公開作品</h2>
+        <p>地域文化や歴史、日々の気づきをテーマに、デジタル作品や出版物を制作・公開しています。以下はその一例です。</p>
+        <div class="achievements">
+          <article class="achievement">
+            <h3>群馬を題材にした位置情報ゲーム</h3>
+            <p>GPSと8bit表現を組み合わせた『群馬モンスターズ』を公開。120体のモンスターが登場し、スマートフォンアプリとWebで遊べます。</p>
+            <a href="https://gunma-monsters.vercel.app/lp.html" target="_blank" rel="noopener noreferrer">作品ページ →</a>
+            <a href="https://www.value-press.com/pressrelease/378203" target="_blank" rel="noopener noreferrer">公開プレスリリース →</a>
+          </article>
+          <article class="achievement">
+            <h3>縄文文化・石棒を題材にしたゲーム</h3>
+            <p>石棒を題材にした9作品をまとめた『石棒コレクション』や、全211種の発掘を楽しむ『石棒スキャナー』などを制作。関連作品は中日新聞や飛騨市公式サイトでも紹介されました。</p>
+            <a href="works/sekibo-collection/">石棒コレクション →</a>
+            <a href="https://www.city.hida.gifu.jp/site/koho/2025-06-12.html" target="_blank" rel="noopener noreferrer">飛騨市公式サイトでの紹介 →</a>
+            <a href="https://www.chunichi.co.jp/article/1078291" target="_blank" rel="noopener noreferrer">中日新聞での紹介 →</a>
+          </article>
+          <article class="achievement">
+            <h3>歴史を遊んで学ぶRPG</h3>
+            <p>吉田松陰、小栗上野介、勝海舟などを主人公にした、史実をもとにした幕末編9作品を制作。Webとアプリストアで公開しています。</p>
+            <a href="https://shunpe-bakumatsu-rpg.vercel.app/" target="_blank" rel="noopener noreferrer">歴史じんぶつRPG →</a>
+          </article>
+          <article class="achievement">
+            <h3>人生を1ミリ動かす本の出版</h3>
+            <p>小さな気づきや余白の時間をテーマに、電子書籍を出版しています。</p>
+            <a href="https://www.amazon.co.jp/dp/B0G528SXVH" target="_blank" rel="noopener noreferrer">『宇宙一やさしい人生を1ミリだけ動かす本』 →</a><br />
+            <a href="https://www.amazon.co.jp/dp/B0GR6Z1VVY" target="_blank" rel="noopener noreferrer">『余白のきづきかた』 →</a>
+          </article>
+          <article class="achievement">
+            <h3>人文学に関する共著</h3>
+            <p>石棒クラブの活動を通じた実践を、『人文学を社会に開くには。』第12章で共著執筆しました。</p>
+            <a href="https://bungaku-report.com/books/ISBN978-4-86766-086-7.html" target="_blank" rel="noopener noreferrer">書籍情報（文学通信） →</a>
+          </article>
+        </div>
+        <p style="margin-top:16px"><a href="works/">作品・制作実績を一覧で見る →</a></p>
       </section>
 
       <section aria-labelledby="process-title">
@@ -129,7 +160,6 @@
         <dl class="business">
           <dt>屋号</dt><dd>寄り道クリエイティブ（Yorimichi Creative）</dd>
           <dt>運営者</dt><dd>上原 惇（クリエイターしゅんぺ）</dd>
-          <dt>所在地</dt><dd>群馬県吾妻郡東吾妻町</dd>
           <dt>事業内容</dt><dd>デジタルコンテンツ、アプリ、ゲーム、書籍、映像・音楽等の企画、制作、発行、配信および販売。受託制作、企画支援。</dd>
           <dt>お問い合わせ</dt><dd><a href="mailto:shunuehara888@gmail.com">shunuehara888@gmail.com</a></dd>
         </dl>
