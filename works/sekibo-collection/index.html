@@ -65,12 +65,23 @@ a{color:var(--gold)}
 @media (prefers-reduced-motion: reduce) {
   .btn[data-store="ios"]:not(.soon)::after { animation: none; }
 }
+
+.games .game-pixel {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #211b24 url('lp/games-pixel.png') no-repeat;
+  background-size: 300% 300%;
+  image-rendering: pixelated;
+  margin-bottom: 6px;
+}
 </style>
 </head>
 <body>
 <main>
   <section class="hero">
-    <img class="logo" src="lp/logo.webp" alt="石棒コレクション" width="800" height="267">
+    <img class="logo" src="lp/logo-pixel.png" alt="石棒コレクション" width="800" height="267">
     <p class="catch">石棒から広がる、9つの遊び。</p>
     <p class="lead">つくる。届ける。探す。解く。旅する。<br>石棒にまつわるゲームを、ひとつのケースから選んで遊べます。</p>
     <!-- 3つの入口。ストアに出たら STORE の URL を入れるだけで「準備中」が外れる -->
@@ -84,15 +95,15 @@ a{color:var(--gold)}
 
   <h2>収録している9作品</h2>
   <ul class="games">
-    <li><img src="lp/01-tsukurou.webp" alt="" loading="lazy" width="200" height="200">石棒をつくろう！</li>
-    <li><img src="lp/02-scanner.webp" alt="" loading="lazy" width="200" height="200">石棒スキャナー</li>
-    <li><img src="lp/03-otodoke.webp" alt="" loading="lazy" width="200" height="200">石棒おとどけ道中</li>
-    <li><img src="lp/04-typing.webp" alt="" loading="lazy" width="200" height="200">セキボウタイピング</li>
-    <li><img src="lp/05-sekibotris.webp" alt="" loading="lazy" width="200" height="200">セキボトリス</li>
-    <li><img src="lp/06-ayu.webp" alt="" loading="lazy" width="200" height="200">あゆのぼうけん</li>
-    <li><img src="lp/07-rpg.webp" alt="" loading="lazy" width="200" height="200">せきぼうにたくせきぼう</li>
-    <li><img src="lp/08-kakera.webp" alt="" loading="lazy" width="200" height="200">かけらの旅</li>
-    <li><img src="lp/09-yoru-no-touban.webp" alt="" loading="lazy" width="200" height="200">夜の当番</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:0% 0%"></span>石棒をつくろう！</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:50% 0%"></span>石棒スキャナー</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:100% 0%"></span>石棒おとどけ道中</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:0% 50%"></span>セキボウタイピング</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:50% 50%"></span>セキボトリス</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:100% 50%"></span>あゆのぼうけん</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:0% 100%"></span>せきぼうにたくせきぼう</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:50% 100%"></span>かけらの旅</li>
+    <li><span class="game-pixel" aria-hidden="true" style="background-position:100% 100%"></span>夜の当番</li>
   </ul>
 
   <h2>遊びかた</h2>
