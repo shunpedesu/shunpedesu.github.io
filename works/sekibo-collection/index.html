@@ -44,7 +44,7 @@ a{color:var(--gold)}
     <!-- 3つの入口。ストアに出たら STORE の URL を入れるだけで「準備中」が外れる -->
     <div class="entry">
       <a class="btn main" href="https://sekibo-collection.vercel.app/">ブラウザで遊ぶ <small>インストール不要</small></a>
-      <a class="btn" data-store="ios" href="#">App Store <small></small></a>
+      <a class="btn" data-store="ios" href="https://apps.apple.com/jp/app/石棒コレクション/id6841844586">App Store <small></small></a>
       <a class="btn" data-store="android" href="#">Google Play <small></small></a>
     </div>
     <p class="merit" hidden>アプリならホーム画面からすぐ開けます。</p>
@@ -75,7 +75,7 @@ a{color:var(--gold)}
 </footer>
 <script>
 // ストアURL：公開されたらここに入れる（空なら「準備中」表示）
-var STORE = { ios: '', android: '' };
+var STORE = { ios: 'https://apps.apple.com/jp/app/石棒コレクション/id6841844586', android: '' };
 // インストール優先：iPhone・PC は App Store、Android は Google Play を先頭に（公開済みのときだけ）。ブラウザ版は小さなリンクに。
 (function () {
   var ua = navigator.userAgent || '';
