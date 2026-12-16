@@ -665,7 +665,8 @@
     const tagSet = new Set(list.flatMap((w) => w.tags || []));
     const tags = TAG_ORDER.filter((t) => t === 'すべて' || (t === 'おすすめ' ? list.some((w) => w.featured) : tagSet.has(t)));
     let current = sp.def && tags.includes(sp.def) ? sp.def : 'すべて';
-    body.innerHTML = `${tags.length > 2 ? `<div class="chips" role="group" aria-label="しぼりこみ">${tags.map((t) => `<button class="chip" type="button" data-tag="${esc(t)}">${t === 'おすすめ' ? '★' : t === 'すべて' ? '' : '#'}${esc(t)}</button>`).join('')}<span class="chips__count">${list.length}件</span></div>` : ''}
+    const hub = sp.types.some((t) => t === 'game' || t === 'app') ? `<a class="hub-link" href="https://yorimichi-creative.vercel.app/?from=shunpe-town">▶ いま遊べる作品（iPhoneアプリ・ブラウザ）の一覧へ</a>` : '';
+    body.innerHTML = `${hub}${tags.length > 2 ? `<div class="chips" role="group" aria-label="しぼりこみ">${tags.map((t) => `<button class="chip" type="button" data-tag="${esc(t)}">${t === 'おすすめ' ? '★' : t === 'すべて' ? '' : '#'}${esc(t)}</button>`).join('')}<span class="chips__count">${list.length}件</span></div>` : ''}
       <div data-pager></div>`;
     const pagerEl = $('[data-pager]', body);
     const draw = () => {

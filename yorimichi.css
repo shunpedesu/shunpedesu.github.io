@@ -87,6 +87,10 @@ img { display: block; max-width: 100%; }
 @keyframes blink { 50% { opacity: .35; } }
 .title__hint { margin: 10px 0 26px; font-size: 12px; letter-spacing: .4em; color: var(--muted); }
 .title__skip { display: inline-block; font-size: 12px; color: var(--muted); }
+.title__play { display: block; width: fit-content; margin: 0 auto 12px; padding: 6px 14px; font-size: 14px; color: #ffd84a; border: 2px solid #ffd84a; border-radius: 4px; text-decoration: none; }
+.title__play:hover, .title__play:focus-visible { background: rgba(255,216,74,.15); }
+.hub-link { display: block; margin: 0 0 12px; padding: 8px 12px; border: 2px solid #ffd84a; border-radius: 4px; color: #ffd84a; text-decoration: none; font-size: 14px; }
+.hub-link:hover, .hub-link:focus-visible { background: rgba(255,216,74,.15); }
 .title__copy { margin: 18px 0 0; font-size: 11px; color: #777; }
 
 /* ---------- App layout ---------- */
