@@ -232,23 +232,6 @@
       "img": "img/bakumatsu-shogi.jpg"
     },
     {
-      "id": "yoru-no-touban",
-      "title": "年間30日しか開かなかった館の、夜の当番",
-      "catch": "閉館後の館を、ひとりで巡回。",
-      "type": "game",
-      "tags": [
-        "ホラー"
-      ],
-      "desc": "閉館後の考古民俗館を巡回する、物語クリア型の軽いホラーゲーム。テスト公開中。",
-      "links": [
-        {
-          "label": "あそんでみる",
-          "url": "https://yoru-no-touban.vercel.app"
-        }
-      ],
-      "img": "img/yoru-no-touban.jpg"
-    },
-    {
       "id": "dorobo-meitan",
       "title": "ドロボ＆メイタン！逃走アドレナリン",
       "catch": "やさしい怪盗、逃げ切れるか。",
@@ -296,58 +279,6 @@
         {
           "label": "めぐってみる",
           "url": "https://shunpedesu.github.io/bakumatsu-manabi-tabi/"
-        }
-      ]
-    },
-    {
-      "id": "sekibo-otodoke",
-      "title": "石棒おとどけ道中",
-      "catch": "1074本の石棒を、おとどけ。",
-      "type": "game",
-      "tags": [
-        "石棒"
-      ],
-      "img": "img/sekibo-otodoke.png",
-      "desc": "山で原石をひろい、工房で石棒をつくり、縄文のムラへ届ける。1074本をおとどけする、世界初の石棒おとどけアクション。",
-      "links": [
-        {
-          "label": "あそんでみる",
-          "url": "https://sekibo-otodoke-lp.vercel.app/"
-        }
-      ]
-    },
-    {
-      "id": "sekibo-scanner",
-      "title": "石棒スキャナー",
-      "catch": "バーコードで、縄文を発掘。",
-      "type": "game",
-      "tags": [
-        "石棒"
-      ],
-      "img": "img/sekibo-scanner.png",
-      "desc": "身の回りのバーコードをスキャンして縄文の遺物を発掘。全211種をコンプリートして、せきぼっちを育てよう。",
-      "links": [
-        {
-          "label": "発掘する",
-          "url": "https://shunpedesu.github.io/sekibo-scanner/lp/"
-        }
-      ]
-    },
-    {
-      "id": "kakera-no-tabi",
-      "title": "かけらの旅",
-      "catch": "なくしたかけらを返しに、夜を旅する。",
-      "type": "game",
-      "tags": [
-        "石棒"
-      ],
-      "featured": true,
-      "img": "img/kakera-no-tabi.png",
-      "desc": "博物館で目を覚ましたあるこどもが、なくしたかけらを返しに夜を旅する。全14章のファミコン風Web RPG。",
-      "links": [
-        {
-          "label": "あそんでみる",
-          "url": "https://kakera-no-tabi-lp.vercel.app/"
         }
       ]
     },
@@ -402,24 +333,6 @@
           "url": "https://www.youtube.com/@setsunanote"
         }
       ]
-    },
-    {
-      "id": "plicy-sekibo",
-      "title": "石棒ミニゲーム 5作",
-      "catch": "石棒クラブの、ゆるいミニゲーム集。",
-      "type": "game",
-      "tags": [
-        "石棒"
-      ],
-      "count": 5,
-      "desc": "5分で縄文人！石棒をつくろう！／セキボウタイピング／セキボトリス／あゆのぼうけん せきぼうくんのぎゃくしゅう／せきぼうにたくせきぼう。",
-      "links": [
-        {
-          "label": "plicyであそぶ",
-          "url": "https://plicy.net/User/59668"
-        }
-      ],
-      "img": "img/sekibo-minigame.jpg"
     },
     {
       "id": "gunma-monsters",
