@@ -35,9 +35,28 @@
     .site-header__name, .site-header__links a { white-space: nowrap; }
     @media (max-width: 520px) {
       .site-header { padding: 12px 14px; }
-      .site-header__links { gap: 12px; font-size: .78rem; }
+      .site-header__links { gap: 12px; font-size: .78rem; min-width: 0; overflow-x: auto; margin-left: 10px; }
       .view-switch span { font-size: .75rem; }
     }
+    .works { padding: 8px 0 40px; }
+    .tabs { position: sticky; top: var(--head, 56px); z-index: 9; display: flex; gap: 6px; padding: 10px 16px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); justify-content: center; }
+    .tabs button { flex: auto; max-width: 160px; min-height: 40px; padding: 4px 8px; white-space: nowrap; font: inherit; font-size: .8rem; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+    .rows { display: grid; gap: 10px; max-width: 920px; margin: 0 auto; padding: 14px 16px; align-items: start; }
+    .rows[hidden] { display: none; }
+    @media (min-width: 760px) { .rows { grid-template-columns: repeat(2, 1fr); } }
+    .row { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .row summary { display: flex; align-items: center; gap: 12px; padding: 10px; cursor: pointer; list-style: none; }
+    .row summary::-webkit-details-marker { display: none; }
+    .row summary::after { content: "▼"; margin-left: auto; font-size: .65rem; color: var(--muted); }
+    .row[open] summary::after { content: "▲"; }
+    .row__thumb { flex: none; width: 104px; aspect-ratio: 40 / 21; object-fit: cover; border-radius: 6px; background: #eee; }
+    .row__thumb--book { object-fit: contain; }
+    .row__thumb--none { display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .row__title { display: block; font-size: .9rem; font-weight: 700; line-height: 1.45; }
+    .row__catch { display: block; font-size: .75rem; color: var(--muted); line-height: 1.5; }
+    .row__body { padding: 4px 12px 14px; }
+    .row__body .card__desc { margin-bottom: 8px; }
     .card__embed { width: 100%; height: 152px; border: 0; border-radius: 12px; margin-top: 8px; }
   </style>
 </head>
@@ -164,29 +183,49 @@
       { id: 'sec-book', title: '本', lead: '頑張れない日のための、小さな本。', types: ['book'] },
       { id: 'sec-media-works', title: '映像・ラジオ', lead: 'AIでつくる、映像とラジオ。', types: ['video', 'audio'] },
     ];
-    const card = (w, i) => {
+    const row = (w) => {
       const thumb = w.img
-        ? `<img class="card__thumb${w.cover ? ' card__thumb--book' : ''}" src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy" />`
-        : (w.spotify ? '' : `<div class="card__thumb card__thumb--placeholder" aria-hidden="true"><span>${esc(w.title)}</span></div>`);
+        ? `<img class="row__thumb${w.cover ? ' row__thumb--book' : ''}" src="${esc(w.img)}" alt="" loading="lazy" />`
+        : '<span class="row__thumb row__thumb--none" aria-hidden="true">🎧</span>';
       const badge = (w.new ? '<span class="card__badge">NEW</span>' : '') + (w.status === 'wip' ? '<span class="card__badge card__badge--wip">開発中</span>' : '');
       const links = (w.links || []).map((l, j) => `<a class="btn${j ? ' btn--ghost' : ''}" href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)}<span aria-hidden="true">&rarr;</span></a>`).join('');
-      return `<article class="card${w.status === 'wip' ? ' card--wip' : ''} reveal" style="--delay:${Math.min(i, 8) * 0.04}s">${thumb}
-        <div class="card__body">
-          <h4 class="card__title">${esc(w.title)}${badge}</h4>
+      return `<details class="row"><summary>${thumb}<span><span class="row__title">${esc(w.title)}${badge}</span>${w.catch ? `<span class="row__catch">${esc(w.catch)}</span>` : ''}</span></summary>
+        <div class="row__body">
           <p class="card__desc">${esc(w.desc)}</p>
           ${w.price ? `<p class="card__price">${esc(w.price)}</p>` : ''}
           ${w.spotify ? `<iframe class="card__embed" title="${esc(w.title)}（Spotify）" src="${esc(w.spotify)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
           <div class="card__actions">${links}</div>
-        </div></article>`;
+        </div></details>`;
     };
+
+    const lists = document.getElementById('lists');
+    const show = (id) => {
+      lists.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.id === id)));
+      lists.querySelectorAll('.rows').forEach((p) => { p.hidden = p.id !== id; });
+    };
+    // #sec-game などへのリンクはタブの切り替えにする
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (!GROUPS.some((g) => g.id === id) || !document.getElementById(id)) return;
+      show(id);
+      lists.scrollIntoView();
+    };
+    addEventListener('hashchange', fromHash);
+    document.querySelectorAll('a[href^="#sec-"]').forEach((a) => a.addEventListener('click', () => { if (location.hash === a.getAttribute('href')) fromHash(); }));
+
     fetch('works.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
-      document.getElementById('lists').innerHTML = GROUPS.map((g, gi) => {
-        const items = d.works.filter((w) => g.types.includes(w.type));
-        if (!items.length) return '';
-        return `<hr class="sep" /><section id="${g.id}" class="project" aria-label="${esc(g.title)}">
-          <header class="project__head reveal"><p class="project__index">0${gi + 1}</p><h2 class="project__title">${esc(g.title)}</h2><p class="project__lead">${esc(g.lead)}</p></header>
-          <div class="group"><div class="cards">${items.map(card).join('')}</div></div></section>`;
-      }).join('');
+      const groups = GROUPS.map((g) => ({ ...g, items: d.works.filter((w) => g.types.includes(w.type)) })).filter((g) => g.items.length);
+      lists.innerHTML = `<section class="works" aria-label="作品">
+        <div class="tabs" role="tablist">${groups.map((g) => `<button type="button" role="tab" data-id="${g.id}" aria-controls="${g.id}">${esc(g.title)}</button>`).join('')}</div>
+        ${groups.map((g) => `<div class="rows" id="${g.id}" role="tabpanel" aria-label="${esc(g.title)}">${g.items.map(row).join('')}</div>`).join('')}
+      </section>`;
+      lists.style.setProperty('--head', document.querySelector('.site-header').offsetHeight + 'px');
+      lists.style.scrollMarginTop = 'var(--head)';
+      lists.querySelectorAll('[role="tab"]').forEach((t) => t.addEventListener('click', () => {
+        show(t.dataset.id);
+        if (lists.getBoundingClientRect().top < 0) lists.scrollIntoView();
+      }));
+      show(groups[0].id);
       document.getElementById('media-list').innerHTML = (d.media || []).map((m) => `
         <li class="media-list__item">
           <span class="media-list__meta">${esc(m.date)}<span class="media-list__kind">${esc(m.kind)}</span></span>
@@ -194,7 +233,7 @@
           <span class="media-list__work">${esc(m.work)}</span>
         </li>`).join('');
       observe();
-      if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+      if (location.hash) { if (GROUPS.some((g) => '#' + g.id === location.hash)) fromHash(); else { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); } }
     }).catch(observe);
 
     function observe() {
