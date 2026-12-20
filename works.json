@@ -2,6 +2,165 @@
   "_note": "新作は works の先頭に1件足すだけでOK（上にあるほど新しい扱い）。type: game / app / book / video / audio。tags は絞り込みチップになる。img が無ければドット風サムネを自動生成。hover にサブ画像、clip に mp4 を入れるとホバーで動く。status: wip は開発中扱い（数に入らない）。featured: true で「おすすめ」に出る。 catch は20字前後の一言（ゲーム版カードに表示）、desc は「くわしく」とリスト版で使う説明文。",
   "works": [
     {
+      "id": "walk-in-philosophy",
+      "title": "Walk in Philosophy",
+      "catch": "哲学者と、となりを歩こう。",
+      "type": "game",
+      "tags": [
+        "さんぽ"
+      ],
+      "new": true,
+      "img": "img/walk-in-philosophy.jpg",
+      "desc": "カントやダーウィンが本当にしていた散歩のしかたで、近所の道を哲学者と歩く。",
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://walk-in-philosophy.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "reaction-series",
+      "title": "REACTIONシリーズ",
+      "catch": "相手の反応が、うるさい。",
+      "type": "game",
+      "tags": [
+        "対戦"
+      ],
+      "new": true,
+      "count": 4,
+      "img": "img/reaction-series.jpg",
+      "desc": "チェス・リバーシ・ポーカー・バックギャモン。相手が大げさに反応する対戦ゲーム4作。",
+      "links": [
+        {
+          "label": "CHESS（iOS版）",
+          "url": "https://apps.apple.com/jp/app/id6846926471"
+        },
+        {
+          "label": "REVERSI（iOS版）",
+          "url": "https://apps.apple.com/jp/app/id6846927123"
+        },
+        {
+          "label": "CHESS",
+          "url": "https://reaction-chess.vercel.app/"
+        },
+        {
+          "label": "REVERSI",
+          "url": "https://reaction-reversi.vercel.app/"
+        },
+        {
+          "label": "POKER",
+          "url": "https://reaction-poker.vercel.app/"
+        },
+        {
+          "label": "BACKGAMMON",
+          "url": "https://reaction-backgammon.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "kakomi-shogi",
+      "title": "かこみ将棋",
+      "catch": "囲んで取る、新しい将棋。",
+      "type": "game",
+      "tags": [
+        "将棋"
+      ],
+      "new": true,
+      "img": "img/kakomi-shogi.jpg",
+      "desc": "将棋のコマで、囲碁のルール。相手の駒を囲んで取る、5×5の対戦ゲーム。",
+      "links": [
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/id6846407047"
+        },
+        {
+          "label": "あそんでみる",
+          "url": "https://kakomi-shogi.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "bakuretsu-shogi",
+      "title": "爆裂将棋",
+      "catch": "毎日10分で初段へ。",
+      "type": "game",
+      "tags": [
+        "将棋"
+      ],
+      "new": true,
+      "img": "img/bakuretsu-shogi.jpg",
+      "desc": "毎日10分で初段をめざす将棋アプリ。",
+      "links": [
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/id6841912013"
+        },
+        {
+          "label": "あそんでみる",
+          "url": "https://bakuretsu-shogi.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "sanjigen-shogi",
+      "title": "三次元将棋",
+      "catch": "将棋が、立体に。",
+      "type": "game",
+      "tags": [
+        "将棋"
+      ],
+      "new": true,
+      "img": "img/sanjigen-shogi.jpg",
+      "desc": "5×5の盤が上下2段になった立体将棋。",
+      "links": [
+        {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/id6846355245"
+        },
+        {
+          "label": "あそんでみる",
+          "url": "https://sanjigen-shogi.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "kiatunoto",
+      "title": "きあつノート",
+      "catch": "気圧でしんどい日に。",
+      "type": "app",
+      "tags": [
+        "くらし"
+      ],
+      "new": true,
+      "img": "img/kiatunoto.jpg",
+      "desc": "気圧の変化を見て、体調をメモできるノート。",
+      "links": [
+        {
+          "label": "ひらく",
+          "url": "https://kiatunoto.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "kakure-gunma",
+      "title": "さがせ！かくれグンマ",
+      "catch": "かくれた相手を、探し出せ。",
+      "type": "game",
+      "tags": [
+        "群馬埼玉"
+      ],
+      "new": true,
+      "img": "img/kakure-gunma.jpg",
+      "desc": "群馬のどこかにかくれたモンスターを探す、群馬モンスターズ番外編。",
+      "links": [
+        {
+          "label": "あそんでみる",
+          "url": "https://kakure-gunma.vercel.app/"
+        }
+      ]
+    },
+    {
       "id": "sekibo-collection",
       "title": "石棒コレクション",
       "catch": "石棒から広がる、9つの遊び。",
@@ -13,10 +172,15 @@
       "desc": "石棒から広がる、9つの遊び。石棒を題材にした自作ゲームを、ひとつにまとめたスマホ向けコレクション。",
       "links": [
         {
+          "label": "iOS版",
+          "url": "https://apps.apple.com/jp/app/id6841844586"
+        },
+        {
           "label": "あそんでみる",
           "url": "works/sekibo-collection/"
         }
-      ]
+      ],
+      "img": "img/sekibo-collection.jpg"
     },
     {
       "id": "rekishi-rpg",
@@ -33,18 +197,22 @@
       "desc": "歴史を「読む」から「遊ぶ」へ。吉田松陰・小栗上野介・広瀬淡窓・勝海舟ほか、幕末編9作の史実ファミコン風RPG。平安編・神話編もつづきます。",
       "links": [
         {
-          "label": "シリーズを見る",
-          "url": "https://shunpe-bakumatsu-rpg.vercel.app/"
-        },
-        {
           "label": "iOS版",
           "url": "https://apps.apple.com/jp/app/%E3%81%82%E3%82%8A%E3%81%9D%E3%81%86%E3%81%A7%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F-%E6%AD%B4%E5%8F%B2%E3%81%98%E3%82%93%E3%81%B6%E3%81%A4rpg/id6835868892"
+        },
+        {
+          "label": "Google Play版",
+          "url": "https://play.google.com/store/apps/details?id=jp.shunpe.rekishirpg&hl=ja"
+        },
+        {
+          "label": "シリーズを見る",
+          "url": "https://shunpe-bakumatsu-rpg.vercel.app/"
         }
       ]
     },
     {
       "id": "bakumatsu-shogi",
-      "title": "必殺！幕末将棋",
+      "title": "出陣！幕末将棋",
       "catch": "一手ごとに、必殺技が炸裂。",
       "type": "game",
       "tags": [
@@ -53,14 +221,15 @@
       "desc": "幕末の偉人たちが駒になり、一手ごとに必殺技が炸裂する5五将棋。初心者向けの移動ガイドつき。",
       "links": [
         {
-          "label": "あそんでみる",
-          "url": "https://bakumatsu-shogi.vercel.app/"
-        },
-        {
           "label": "iOS版",
           "url": "https://apps.apple.com/jp/app/%E5%87%BA%E9%99%A3-%E5%B9%95%E6%9C%AB%E5%B0%86%E6%A3%8B/id6835868210"
+        },
+        {
+          "label": "あそんでみる",
+          "url": "https://bakumatsu-shogi.vercel.app/"
         }
-      ]
+      ],
+      "img": "img/bakumatsu-shogi.jpg"
     },
     {
       "id": "yoru-no-touban",
@@ -76,7 +245,8 @@
           "label": "あそんでみる",
           "url": "https://yoru-no-touban.vercel.app"
         }
-      ]
+      ],
+      "img": "img/yoru-no-touban.jpg"
     },
     {
       "id": "dorobo-meitan",
@@ -92,7 +262,8 @@
           "label": "あそんでみる",
           "url": "https://dorobo-meitan.vercel.app"
         }
-      ]
+      ],
+      "img": "img/dorobo-meitan.jpg"
     },
     {
       "id": "sarigenai-hero",
@@ -108,7 +279,8 @@
           "label": "あそんでみる",
           "url": "https://sarigenai-hero.vercel.app"
         }
-      ]
+      ],
+      "img": "img/sarigenai-hero.jpg"
     },
     {
       "id": "bakumatsu-manabi-tabi",
@@ -246,7 +418,8 @@
           "label": "plicyであそぶ",
           "url": "https://plicy.net/User/59668"
         }
-      ]
+      ],
+      "img": "img/sekibo-minigame.jpg"
     },
     {
       "id": "gunma-monsters",
@@ -262,12 +435,12 @@
       "desc": "全国でも遊べる、群馬で深くなる。GPS × 8bit × 群馬の本気。120体のモンスター、群馬でしか会えないモンスターも。",
       "links": [
         {
-          "label": "プレイする",
-          "url": "https://gunma-monsters.vercel.app/lp.html"
-        },
-        {
           "label": "iOS版",
           "url": "https://apps.apple.com/jp/app/%E7%BE%A4%E9%A6%AC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA/id6834404185"
+        },
+        {
+          "label": "プレイする",
+          "url": "https://gunma-monsters.vercel.app/lp.html"
         },
         {
           "label": "公開図鑑",
@@ -454,7 +627,8 @@
           "label": "くわしく",
           "url": "https://kachikan-lp-deploy.vercel.app/"
         }
-      ]
+      ],
+      "img": "img/kachikan.jpg"
     },
     {
       "id": "1mm-mentor",
